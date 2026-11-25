@@ -11,6 +11,14 @@ export const empresa = {
   telefono: "+57 320 216 4066", // como se muestra en la página
   // WhatsApp: 57 (Colombia) + número, sin "+" ni espacios
   whatsapp: "573202164066",
+  // Asesora (se muestra en /nosotros).
+  // Para poner su foto: guárdala en public/multimedia/fotos/ y escribe aquí
+  // la ruta, ej. "/multimedia/fotos/dayana.webp". Vacío = muestra sus iniciales.
+  asesora: {
+    nombre: "Dayana Ahumada",
+    cargo: "Fundadora y asesora de viajes",
+    foto: "",
+  },
   redes: {
     instagram: "", // por definir
     facebook: "", // por definir
