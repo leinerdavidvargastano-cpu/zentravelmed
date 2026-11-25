@@ -1,11 +1,11 @@
-// Sección "Cruceros": texto, certificado Royal Caribbean y video en marco horizontal.
-// Arriba el texto (en computador, en dos columnas) y debajo el video a lo ancho,
-// para que el video (grabado en vertical) se vea lo más grande posible.
+// Sección "Cruceros": texto, certificado Royal Caribbean y video vertical.
+// En computador: texto a la izquierda y video a la derecha.
+// En celular: el texto arriba y el video debajo.
 
 import Image from "next/image";
 import Link from "next/link";
 import { Check, MessageCircle, ShipWheel } from "lucide-react";
-import VideoHorizontal from "@/components/ui/VideoHorizontal";
+import VideoCelular from "@/components/ui/VideoCelular";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 
 const ventajas = [
@@ -17,8 +17,8 @@ const ventajas = [
 export default function Cruceros() {
   return (
     <section className="fondo-viaje w-full px-4 py-20 md:px-10">
-      <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
-        {/* Columna 1: título y texto */}
+      <div className="grid items-center gap-14 lg:grid-cols-[1fr_auto]">
+        {/* Columna de texto */}
         <div>
           <p className="inline-flex items-center gap-2 rounded-full bg-amarillo px-3 py-1 text-sm font-semibold text-negro">
             <ShipWheel size={16} />
@@ -33,11 +33,8 @@ export default function Cruceros() {
             Navega por el Caribe y el mundo con hospedaje, comidas y entretenimiento a bordo.
             Nosotros te ayudamos a elegir el crucero ideal.
           </p>
-        </div>
 
-        {/* Columna 2: ventajas, certificado y botones */}
-        <div>
-          <ul className="space-y-3">
+          <ul className="mt-6 space-y-3">
             {ventajas.map((v) => (
               <li key={v} className="flex items-center gap-3 text-white">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-rosa text-verde">
@@ -90,11 +87,8 @@ export default function Cruceros() {
           </div>
         </div>
 
-      </div>
-
-      {/* Video a lo ancho */}
-      <div className="mx-auto mt-12 max-w-5xl">
-        <VideoHorizontal
+        {/* Columna del video */}
+        <VideoCelular
           src="/multimedia/videos/CRUCEROS-ZENTRAVELMED.mp4"
           poster="/multimedia/fotos/crucero_1.avif"
           titulo="Video de cruceros Zen Travel Medellín"
