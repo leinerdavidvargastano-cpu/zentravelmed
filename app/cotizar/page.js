@@ -3,7 +3,7 @@
 // La URL se lee en el navegador (CotizacionDesdeURL), dentro de <Suspense>.
 
 import { Suspense } from "react";
-import { ClipboardList, MessageCircle, Plane } from "lucide-react";
+import { ClipboardList, Mail, Plane } from "lucide-react";
 import CotizacionDesdeURL from "@/components/forms/CotizacionDesdeURL";
 
 export const metadata = {
@@ -13,7 +13,7 @@ export const metadata = {
 
 const pasos = [
   { icono: ClipboardList, titulo: "Llenas el formulario", texto: "Destino, fechas y cuántas personas viajan." },
-  { icono: MessageCircle, titulo: "Lo envías por WhatsApp", texto: "Se abre WhatsApp con tu solicitud lista." },
+  { icono: Mail, titulo: "Nos llega a nuestro correo", texto: "Recibimos tu solicitud al instante." },
   { icono: Plane, titulo: "Recibes tu propuesta", texto: "Un asesor te arma el plan y te acompaña." },
 ];
 

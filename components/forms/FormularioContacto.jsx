@@ -1,7 +1,8 @@
 "use client";
 // Formulario de contacto: nombre, correo, teléfono (opcional) y mensaje.
 // Funciona igual que el de cotización: valida con Zod, guarda en Supabase
-// (lib/guardar.js) y abre WhatsApp.
+// (lib/guardar.js) y envía el mensaje al correo de la agencia (lib/correo.js).
+// WhatsApp queda solo como plan B si el correo falla.
 
 import { useState } from "react";
 import Link from "next/link";
@@ -11,7 +12,11 @@ import { CircleCheck, LoaderCircle, MessageCircle, RotateCcw, Send } from "lucid
 import { esquemaContacto } from "@/lib/validacion";
 import { guardarMensaje } from "@/lib/guardar";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { enviarCorreo } from "@/lib/correo";
 import Campo, { estiloCampo } from "@/components/forms/Campo";
+
+const ERROR_CORREO =
+  "No pudimos enviar tu mensaje en este momento. Inténtalo de nuevo o escríbenos por WhatsApp.";
 
 function mensajeWhatsApp(d) {
   return [
@@ -35,6 +40,7 @@ export default function FormularioContacto() {
     handleSubmit,
     reset,
     watch,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(esquemaContacto),
@@ -46,39 +52,39 @@ export default function FormularioContacto() {
 
   async function alEnviar(datos) {
     setErrorServidor("");
+    // Antispam: si un robot llenó el campo escondido, guardarMensaje lo rechaza
     const respuesta = await guardarMensaje(datos);
     if (!respuesta.ok) {
       setErrorServidor(respuesta.error);
       return;
     }
-    window.open(enlaceWhatsApp(mensajeWhatsApp(datos)), "_blank", "noopener");
-    setEnviado({ ...datos, aviso: respuesta.error });
+    const enviadoOk = await enviarCorreo(
+      `Nuevo mensaje de ${datos.nombre} — zentravelmed.com`,
+      {
+        Nombre: datos.nombre,
+        Correo: datos.correo,
+        Teléfono: datos.telefono || "(no lo escribió)",
+        Mensaje: datos.mensaje,
+      },
+      datos.correo,
+    );
+    if (!enviadoOk) {
+      setErrorServidor(ERROR_CORREO);
+      return;
+    }
+    setEnviado(datos);
   }
 
   if (enviado) {
     return (
       <div className="rounded-3xl bg-white p-8 text-center shadow-xl md:p-12">
         <CircleCheck size={56} className="mx-auto text-verde" />
-        <h2 className="mt-4 text-3xl font-bold text-verde">¡Mensaje listo!</h2>
+        <h2 className="mt-4 text-3xl font-bold text-verde">¡Mensaje enviado!</h2>
         <p className="mx-auto mt-3 max-w-md text-negro/75">
-          Abrimos WhatsApp con tu mensaje. Presiona <strong>enviar</strong> en WhatsApp y te
-          responderemos pronto.
+          Gracias, {enviado.nombre.split(" ")[0]}. Recibimos tu mensaje y te responderemos pronto
+          a <strong>{enviado.correo}</strong>.
         </p>
-        {enviado.aviso && (
-          <p className="mx-auto mt-4 max-w-md rounded-xl bg-amarillo/20 p-3 text-sm text-negro/80">
-            {enviado.aviso}
-          </p>
-        )}
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a
-            href={enlaceWhatsApp(mensajeWhatsApp(enviado))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white transition hover:brightness-110"
-          >
-            <MessageCircle size={18} />
-            Abrir WhatsApp otra vez
-          </a>
           <button
             type="button"
             onClick={() => {
@@ -145,9 +151,20 @@ export default function FormularioContacto() {
       </div>
 
       {errorServidor && (
-        <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700 sm:col-span-2">
-          {errorServidor}
-        </p>
+        <div role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700 sm:col-span-2">
+          <p>{errorServidor}</p>
+          {errorServidor === ERROR_CORREO && (
+            <a
+              href={enlaceWhatsApp(mensajeWhatsApp(getValues()))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 font-bold text-white transition hover:brightness-110"
+            >
+              <MessageCircle size={16} />
+              Enviar por WhatsApp
+            </a>
+          )}
+        </div>
       )}
 
       <button

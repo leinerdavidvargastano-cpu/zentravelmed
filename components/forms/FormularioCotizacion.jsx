@@ -2,9 +2,9 @@
 // Formulario de cotización.
 //  - React Hook Form maneja los campos (register) y los errores.
 //  - zodResolver conecta las reglas de lib/validacion.js.
-//  - Al enviar: arma un mensaje con todos los datos y abre WhatsApp.
-//  - Antes de abrir WhatsApp, guarda la solicitud en Supabase con la
-//    función guardarCotizacion (lib/guardar.js).
+//  - Al enviar: guarda la solicitud en Supabase (lib/guardar.js) y la manda
+//    al correo de la agencia (lib/correo.js).
+//  - WhatsApp queda solo como plan B si el correo falla.
 
 import { useState } from "react";
 import Link from "next/link";
@@ -14,6 +14,7 @@ import { CircleCheck, LoaderCircle, MessageCircle, RotateCcw, Send } from "lucid
 import { esquemaCotizacion } from "@/lib/validacion";
 import { guardarCotizacion } from "@/lib/guardar";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { enviarCorreo } from "@/lib/correo";
 import Campo, { estiloCampo } from "@/components/forms/Campo";
 import SelectorDestino, { nombreDestino } from "@/components/forms/SelectorDestino";
 
@@ -27,7 +28,25 @@ function hoy() {
 // Convierte "2026-12-20" en "20/12/2026"
 const fechaBonita = (f) => (f ? f.split("-").reverse().join("/") : "");
 
-// Arma el texto que llega al WhatsApp de la agencia
+const ERROR_CORREO =
+  "No pudimos enviar tu cotización en este momento. Inténtalo de nuevo o envíala por WhatsApp.";
+
+// Los datos tal como se ven en el correo que le llega a la agencia
+function camposCorreo(d) {
+  return {
+    Nombre: d.nombre,
+    "Teléfono / WhatsApp": d.telefono,
+    Correo: d.correo,
+    Destino: nombreDestino(d.destino),
+    "Fecha de salida": fechaBonita(d.fechaSalida),
+    "Fecha de regreso": d.fechaRegreso ? fechaBonita(d.fechaRegreso) : "(sin fecha)",
+    Adultos: String(d.adultos),
+    Niños: String(d.ninos),
+    Comentarios: d.mensaje || "(ninguno)",
+  };
+}
+
+// Plan B: el texto que se manda por WhatsApp si el correo falla
 function mensajeWhatsApp(d) {
   return [
     "Hola Zen Travel Medellín, quiero cotizar un viaje ✈️",
@@ -54,6 +73,7 @@ export default function FormularioCotizacion({ destinoInicial = "", mensajeInici
     control,
     handleSubmit,
     reset,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(esquemaCotizacion),
@@ -82,8 +102,16 @@ export default function FormularioCotizacion({ destinoInicial = "", mensajeInici
       setErrorServidor(respuesta.error);
       return;
     }
-    window.open(enlaceWhatsApp(mensajeWhatsApp(datos)), "_blank", "noopener");
-    setEnviado({ ...datos, aviso: respuesta.error });
+    const enviadoOk = await enviarCorreo(
+      `Nueva cotización: ${nombreDestino(datos.destino)} — ${datos.nombre}`,
+      camposCorreo(datos),
+      datos.correo,
+    );
+    if (!enviadoOk) {
+      setErrorServidor(ERROR_CORREO);
+      return;
+    }
+    setEnviado(datos);
   }
 
   // ---------- Pantalla de "¡Listo!" ----------
@@ -93,24 +121,11 @@ export default function FormularioCotizacion({ destinoInicial = "", mensajeInici
         <CircleCheck size={56} className="mx-auto text-verde" />
         <h2 className="mt-4 text-3xl font-bold text-verde">¡Gracias, {enviado.nombre.split(" ")[0]}!</h2>
         <p className="mx-auto mt-3 max-w-md text-negro/75">
-          Abrimos WhatsApp con tu solicitud para <strong>{nombreDestino(enviado.destino)}</strong>.
-          Solo tienes que presionar <strong>enviar</strong> en WhatsApp y un asesor te responderá.
+          Recibimos tu solicitud para <strong>{nombreDestino(enviado.destino)}</strong>. Un asesor
+          te contactará pronto al <strong>{enviado.telefono}</strong> o a{" "}
+          <strong>{enviado.correo}</strong>.
         </p>
-        {enviado.aviso && (
-          <p className="mx-auto mt-4 max-w-md rounded-xl bg-amarillo/20 p-3 text-sm text-negro/80">
-            {enviado.aviso}
-          </p>
-        )}
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a
-            href={enlaceWhatsApp(mensajeWhatsApp(enviado))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white transition hover:brightness-110"
-          >
-            <MessageCircle size={18} />
-            Abrir WhatsApp otra vez
-          </a>
           <button
             type="button"
             onClick={() => {
@@ -230,9 +245,20 @@ export default function FormularioCotizacion({ destinoInicial = "", mensajeInici
       </div>
 
       {errorServidor && (
-        <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700 sm:col-span-2">
-          {errorServidor}
-        </p>
+        <div role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700 sm:col-span-2">
+          <p>{errorServidor}</p>
+          {errorServidor === ERROR_CORREO && (
+            <a
+              href={enlaceWhatsApp(mensajeWhatsApp(getValues()))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 font-bold text-white transition hover:brightness-110"
+            >
+              <MessageCircle size={16} />
+              Enviar por WhatsApp
+            </a>
+          )}
+        </div>
       )}
 
       <button
@@ -241,7 +267,7 @@ export default function FormularioCotizacion({ destinoInicial = "", mensajeInici
         className="flex items-center justify-center gap-2 rounded-xl bg-amarillo px-6 py-4 text-lg font-bold text-negro transition enabled:hover:scale-[1.02] disabled:cursor-wait disabled:opacity-80 sm:col-span-2"
       >
         {isSubmitting ? <LoaderCircle size={20} className="animate-spin" /> : <Send size={20} />}
-        {isSubmitting ? "Enviando…" : "Enviar cotización por WhatsApp"}
+        {isSubmitting ? "Enviando…" : "Enviar cotización"}
       </button>
     </form>
   );
