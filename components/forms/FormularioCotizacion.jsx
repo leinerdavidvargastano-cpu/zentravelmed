@@ -6,7 +6,7 @@
 //    al correo de la agencia (lib/correo.js).
 //  - WhatsApp queda solo como plan B si el correo falla.
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -14,7 +14,7 @@ import { CircleCheck, LoaderCircle, MessageCircle, RotateCcw, Send } from "lucid
 import { esquemaCotizacion } from "@/lib/validacion";
 import { guardarCotizacion } from "@/lib/guardar";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
-import { enviarCorreo, prepararCorreo } from "@/lib/correo";
+import { enviarCorreo } from "@/lib/correo";
 import Campo, { estiloCampo } from "@/components/forms/Campo";
 import SelectorDestino, { nombreDestino } from "@/components/forms/SelectorDestino";
 
@@ -66,9 +66,6 @@ function mensajeWhatsApp(d) {
 
 export default function FormularioCotizacion({ destinoInicial = "", mensajeInicial = "" }) {
   const [enviado, setEnviado] = useState(null); // datos enviados (o null)
-
-  // Deja lista la conexión con el servicio de correo mientras la persona escribe
-  useEffect(prepararCorreo, []);
   const [errorServidor, setErrorServidor] = useState("");
 
   const {
@@ -109,6 +106,7 @@ export default function FormularioCotizacion({ destinoInicial = "", mensajeInici
       `Nueva cotización: ${nombreDestino(datos.destino)} — ${datos.nombre}`,
       camposCorreo(datos),
       datos.correo,
+      datos.sitioWeb,
     );
     if (!enviadoOk) {
       setErrorServidor(ERROR_CORREO);
