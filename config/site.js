@@ -20,8 +20,8 @@ export const empresa = {
     foto: "",
   },
   redes: {
-    instagram: "", // por definir
-    facebook: "", // por definir
+    instagram: "https://www.instagram.com/zentravelmedellin/",
+    facebook: "https://www.facebook.com/profile.php?id=61568662644816",
     tiktok: "", // por definir
   },
 

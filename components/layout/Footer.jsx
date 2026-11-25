@@ -5,10 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { empresa, enlaces } from "@/config/site";
+import RedesSociales from "@/components/ui/RedesSociales";
 
 export default function Footer() {
-  // Solo las redes que tengan enlace (las vacías se filtran)
-  const redes = Object.entries(empresa.redes).filter(([, url]) => url);
   const anio = new Date().getFullYear();
 
   return (
@@ -74,18 +73,9 @@ export default function Footer() {
             </li>
           </ul>
 
-          {/* Redes: solo aparecen las que tengan enlace */}
-          {redes.length > 0 && (
-            <ul className="mt-4 flex gap-4">
-              {redes.map(([nombre, url]) => (
-                <li key={nombre}>
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-amarillo">
-                    {nombre}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          {/* Redes: solo aparecen las que tengan enlace (config/site.js) */}
+          <h2 className="mt-6 font-semibold text-rosa">Síguenos</h2>
+          <RedesSociales className="mt-3" />
         </div>
       </div>
 

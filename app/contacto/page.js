@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import FormularioContacto from "@/components/forms/FormularioContacto";
+import RedesSociales from "@/components/ui/RedesSociales";
 import { empresa } from "@/config/site";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { metadatosPagina } from "@/lib/seo";
@@ -90,6 +91,12 @@ export default function ContactoPage() {
               </div>
             );
           })}
+
+          {/* Redes sociales */}
+          <div className="rounded-2xl bg-white p-4 shadow-md">
+            <span className="block text-sm text-gray-500">Síguenos en redes</span>
+            <RedesSociales tema="claro" conNombre className="mt-3" />
+          </div>
         </aside>
       </section>
     </main>

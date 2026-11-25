@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { empresa } from "@/config/site";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
+import RedesSociales from "@/components/ui/RedesSociales";
 import { metadatosPagina } from "@/lib/seo";
 
 export const metadata = metadatosPagina({
@@ -297,6 +298,10 @@ export default function NosotrosPage() {
             Ver destinos
           </Link>
         </div>
+
+        {/* Redes sociales */}
+        <p className="mt-10 font-semibold text-rosa">Mira nuestros viajes y novedades en redes:</p>
+        <RedesSociales conNombre className="mt-3" />
       </section>
     </main>
   );
