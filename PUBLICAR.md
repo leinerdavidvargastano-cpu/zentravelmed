@@ -10,7 +10,26 @@ fijos (HTML, CSS, JS, imágenes). Esos archivos se suben a `public_html`.
 - Tener `.env.local` con `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
   (ver `.env.example`). **Se copian dentro de la página al compilar.**
 
-## Cada vez que quieras publicar cambios
+## Publicación automática (recomendado)
+
+Cada `git push` a `main` publica la página sola: GitHub la compila y sube `out/`
+a `public_html` por FTP (archivo `.github/workflows/publicar.yml`).
+Ver el progreso en GitHub → pestaña **Actions** (tarda unos 2-4 minutos).
+
+Configuración (una sola vez), en GitHub → repo → **Settings → Secrets and variables
+→ Actions → New repository secret**:
+
+| Secret | De dónde sale |
+|---|---|
+| `FTP_SERVER` | hPanel → Archivos → **Cuentas FTP** → "Servidor FTP" (IP o `ftp.zentravelmed.com`) |
+| `FTP_USERNAME` | Misma pantalla → "Nombre de usuario FTP" |
+| `FTP_PASSWORD` | Contraseña FTP (si no la sabes: "Cambiar contraseña FTP" ahí mismo) |
+| `NEXT_PUBLIC_SUPABASE_URL` | El mismo valor de tu `.env.local` |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | El mismo valor de tu `.env.local` |
+
+Para publicar de nuevo sin cambios: Actions → "Publicar en Hostinger" → **Run workflow**.
+
+## Publicar a mano (si la automática falla)
 
 1. Si cambiaste fotos de destinos: `npm run miniaturas`
 2. Compilar: `npm run build`

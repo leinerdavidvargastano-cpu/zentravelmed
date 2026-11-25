@@ -1,0 +1,58 @@
+# Publica la página en Hostinger cada vez que se hace "git push" a main.
+#
+# GitHub compila la página (npm run build → carpeta out/) y sube solo los
+# archivos que cambiaron a public_html por FTP. Tarda ~2-4 minutos.
+# Se puede ver el progreso en GitHub → pestaña "Actions".
+#
+# Necesita estos "secrets" en GitHub (Settings → Secrets and variables → Actions):
+#   FTP_SERVER        ej. ftp.zentravelmed.com (o la IP que da hPanel → FTP)
+#   FTP_USERNAME      ej. u123456789.zentravelmed.com
+#   FTP_PASSWORD      contraseña de esa cuenta FTP
+#   NEXT_PUBLIC_SUPABASE_URL
+#   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+
+name: Publicar en Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # botón "Run workflow" para publicar a mano
+
+# Si se hacen dos push seguidos, el segundo espera al primero
+concurrency:
+  group: publicar-hostinger
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar la página (crea out/)
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Subir a Hostinger por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./out/
+          # Carpeta donde entra la cuenta FTP. La cuenta principal del dominio
+          # en Hostinger ya entra en public_html, por eso es "./".
+          server-dir: ./
