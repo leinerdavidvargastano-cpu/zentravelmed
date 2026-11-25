@@ -8,7 +8,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 
-export default function Selector({ name, opciones, textoVacio = "Todas", valorInicial = "" }) {
+// tema "claro": texto verde para fondos blancos (buscador). "oscuro": texto blanco.
+export default function Selector({ name, opciones, textoVacio = "Todas", valorInicial = "", tema = "oscuro" }) {
   const [abierto, setAbierto] = useState(false);
   const [valor, setValor] = useState(valorInicial); // "" = ninguna opción elegida
   const cajaRef = useRef(null);
@@ -47,14 +48,16 @@ export default function Selector({ name, opciones, textoVacio = "Todas", valorIn
       <button
         type="button"
         onClick={() => setAbierto(!abierto)}
-        className="mt-1 flex w-full items-center justify-between gap-2 font-semibold text-white"
+        className={`mt-1 flex w-full items-center justify-between gap-2 text-left font-semibold ${
+          tema === "claro" ? "text-verde" : "text-white"
+        }`}
         aria-haspopup="listbox"
         aria-expanded={abierto}
       >
         <span>{elegida.texto}</span>
         <ChevronDown
           size={18}
-          className={`text-rosa transition-transform ${abierto ? "rotate-180" : ""}`}
+          className={`${tema === "claro" ? "text-verde/60" : "text-rosa"} transition-transform ${abierto ? "rotate-180" : ""}`}
         />
       </button>
 

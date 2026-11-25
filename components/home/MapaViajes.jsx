@@ -57,17 +57,21 @@ export default function MapaViajes() {
   const avion = useRef(null);
 
   useEffect(() => {
+    // Se guardan aquí porque al salir de la página React vacía los "ref"
+    // un instante antes de detener la animación.
     const curva = ruta.current;
+    const lineaEstela = estela.current;
+    const elAvion = avion.current;
     const largo = curva.getTotalLength();
-    estela.current.style.strokeDasharray = `${largo}`;
+    lineaEstela.style.strokeDasharray = `${largo}`;
 
     const pintar = (p) => {
       const punto = curva.getPointAtLength(largo * p);
       const adelante = curva.getPointAtLength(Math.min(largo, largo * p + 1));
       const atras = curva.getPointAtLength(Math.max(0, largo * p - 1));
       const angulo = (Math.atan2(adelante.y - atras.y, adelante.x - atras.x) * 180) / Math.PI;
-      avion.current.setAttribute("transform", `translate(${punto.x} ${punto.y}) rotate(${angulo})`);
-      estela.current.style.strokeDashoffset = `${largo * (1 - p)}`;
+      elAvion.setAttribute("transform", `translate(${punto.x} ${punto.y}) rotate(${angulo})`);
+      lineaEstela.style.strokeDashoffset = `${largo * (1 - p)}`;
     };
 
     // "Reducir movimiento": el avión queda quieto a mitad del primer tramo
