@@ -10,6 +10,7 @@ import { destinos } from "@/data/destinos";
 import { nombreExperiencia } from "@/data/experiencias";
 import { creditoFoto, destinosParecidos, fotoDestino, obtenerDestino } from "@/lib/destinos";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { metadatosPagina } from "@/lib/seo";
 import DestinoCard from "@/components/destinos/DestinoCard";
 
 // Crea todas las páginas de destinos de una vez al compilar (build).
@@ -27,7 +28,19 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const destino = obtenerDestino(slug);
   if (!destino) return { title: "Destino no encontrado" };
-  return { title: destino.nombre, description: destino.descripcion };
+  return metadatosPagina({
+    titulo: `Viajes a ${destino.nombre}: planes y paquetes`,
+    descripcion: `${destino.descripcion} Arma tu viaje a ${destino.nombre} con hotel, traslados y tours. Cotiza gratis con Zen Travel Medellín, agencia de viajes en Medellín.`,
+    ruta: `/destinos/${destino.slug}/`,
+    imagen: fotoDestino(destino),
+    altImagen: textoFoto(destino),
+  });
+}
+
+// Texto alternativo de la foto (lo leen Google Imágenes y los lectores de pantalla)
+function textoFoto(destino) {
+  const lugar = destino.region === "colombia" ? `${destino.zona}, Colombia` : destino.zona;
+  return `${destino.nombre} (${lugar}): ${destino.descripcion}`;
 }
 
 // Lo que se puede armar en el plan (los mismos puntos de la página actual de la agencia)
@@ -49,7 +62,7 @@ export default async function DestinoPage({ params }) {
       <section className="esqueleto relative flex h-[60vh] min-h-96 items-end overflow-hidden">
         <Image
           src={fotoDestino(destino)}
-          alt={destino.nombre}
+          alt={textoFoto(destino)}
           fill
           priority
           sizes="100vw"

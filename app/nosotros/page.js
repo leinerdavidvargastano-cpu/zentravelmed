@@ -20,12 +20,14 @@ import {
 } from "lucide-react";
 import { empresa } from "@/config/site";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { metadatosPagina } from "@/lib/seo";
 
-export const metadata = {
-  title: "Nosotros",
-  description:
-    "Conoce a Zen Travel Medellín y a Dayana Ahumada, tu asesora de viajes. Viajes a tu medida por Colombia y el mundo.",
-};
+export const metadata = metadatosPagina({
+  titulo: "Nosotros: tu agencia de viajes en Medellín",
+  descripcion:
+    "Conoce a Zen Travel Medellín y a Dayana Ahumada, tu asesora de viajes. Viajes a tu medida por Colombia y el mundo, expertos certificados en cruceros Royal Caribbean.",
+  ruta: "/nosotros/",
+});
 
 // Cómo trabajamos
 const valores = [

@@ -1,11 +1,14 @@
 // Página /mapa: todos los destinos en un mapa interactivo.
 
 import MapaCargador from "@/components/mapa/MapaCargador";
+import { metadatosPagina } from "@/lib/seo";
 
-export const metadata = {
-  title: "Mapa de destinos",
-  description: "Explora en el mapa los destinos de Colombia y el mundo que te ofrecemos.",
-};
+export const metadata = metadatosPagina({
+  titulo: "Mapa de destinos",
+  descripcion:
+    "Explora en el mapa los destinos de Colombia y el mundo que te ofrece Zen Travel Medellín, agencia de viajes en Medellín.",
+  ruta: "/mapa/",
+});
 
 export default function MapaPage() {
   return (

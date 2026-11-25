@@ -21,7 +21,7 @@ export default function DestinoCard({ destino }) {
         <Link href={detalle} aria-label={`Ver ${destino.nombre}`} className="absolute inset-0">
           <Image
             src={fotoPequena(destino)}
-            alt={destino.nombre}
+            alt={`${destino.nombre}, ${destino.region === "colombia" ? `${destino.zona}, Colombia` : destino.zona}: destino de viaje`}
             fill
             sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition duration-500 group-hover:scale-110"

@@ -5,11 +5,14 @@
 import { Suspense } from "react";
 import { ClipboardList, Mail, Plane } from "lucide-react";
 import CotizacionDesdeURL from "@/components/forms/CotizacionDesdeURL";
+import { metadatosPagina } from "@/lib/seo";
 
-export const metadata = {
-  title: "Cotizar viaje",
-  description: "Cuéntanos a dónde quieres ir y te enviamos una propuesta a tu medida.",
-};
+export const metadata = metadatosPagina({
+  titulo: "Cotiza tu viaje gratis",
+  descripcion:
+    "Cuéntanos a dónde quieres ir, cuándo y con quién, y te enviamos una propuesta de viaje a tu medida. Cotización gratis con Zen Travel Medellín.",
+  ruta: "/cotizar/",
+});
 
 const pasos = [
   { icono: ClipboardList, titulo: "Llenas el formulario", texto: "Destino, fechas y cuántas personas viajan." },

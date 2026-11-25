@@ -24,7 +24,39 @@ export const empresa = {
     facebook: "", // por definir
     tiktok: "", // por definir
   },
+
+  // ---------- SEO / Google ----------
+  // Dirección oficial de la página (sin "/" al final)
+  url: "https://zentravelmed.com",
+  // Enlace de la ficha de Google (Perfil de Empresa) cuando esté creada.
+  // En Google Maps: abrir la ficha → Compartir → Copiar enlace (ej. "https://maps.app.goo.gl/...").
+  // Se muestra en Contacto ("Ver en Google Maps") y le dice a Google que la ficha y la web son la misma empresa.
+  fichaGoogle: "",
+  // Código de Google Search Console (solo el valor de content="...").
+  // Search Console → Agregar propiedad → Prefijo de URL → Etiqueta HTML.
+  verificacionGoogle: "",
 };
+
+// Texto que aparece en Google y al compartir la página
+export const seo = {
+  titulo: "Zen Travel Medellín | Agencia de viajes en Medellín",
+  descripcion:
+    "Agencia de viajes en Medellín. Planes y paquetes a Cartagena, San Andrés, el Caribe, Europa y cruceros Royal Caribbean. Asesoría personalizada por WhatsApp. ¡Cotiza gratis!",
+  palabrasClave: [
+    "agencia de viajes Medellín",
+    "agencia de viajes en Medellín",
+    "paquetes turísticos Colombia",
+    "planes a Cartagena",
+    "planes a San Andrés",
+    "viajes a Europa desde Medellín",
+    "cruceros Royal Caribbean Colombia",
+    "Zen Travel Medellín",
+  ],
+  imagen: "/og-zentravel.jpg", // 1200×630, la que se ve al compartir en WhatsApp/Facebook
+};
+
+// Junta las redes y la ficha de Google que ya tengan enlace (para Google)
+export const perfilesExternos = [...Object.values(empresa.redes), empresa.fichaGoogle].filter(Boolean);
 
 // Páginas del sitio. Las usan el menú y el pie de página.
 export const enlaces = [

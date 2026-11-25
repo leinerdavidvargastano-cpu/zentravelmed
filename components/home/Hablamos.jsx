@@ -17,7 +17,7 @@ export default function Hablamos() {
         <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl shadow-xl lg:justify-self-center">
           <Image
             src="/multimedia/fotos/asesora.webp"
-            alt="Asesora de Zen Travel Medellín atendiendo a una pareja"
+            alt="Asesoría de viajes personalizada en Zen Travel Medellín, agencia de viajes en Medellín"
             fill
             sizes="(min-width: 1024px) 28rem, 100vw"
             className="object-cover object-[center_30%]"

@@ -5,11 +5,14 @@ import { ShieldCheck } from "lucide-react";
 import { paquetes } from "@/data/paquetes";
 import PaqueteCard from "@/components/paquetes/PaqueteCard";
 import NoEncuentras from "@/components/ui/NoEncuentras";
+import { metadatosPagina } from "@/lib/seo";
 
-export const metadata = {
-  title: "Paquetes turísticos",
-  description: "Paquetes a España, Alemania y Francia con hotel, desayuno, traslados, city tour y asesoría.",
-};
+export const metadata = metadatosPagina({
+  titulo: "Paquetes turísticos a España, Alemania y Francia",
+  descripcion:
+    "Paquetes turísticos a Europa desde Medellín: España, Alemania y Francia con hotel, desayuno, traslados, city tour y asesoría personalizada.",
+  ruta: "/paquetes/",
+});
 
 export default function PaquetesPage() {
   return (

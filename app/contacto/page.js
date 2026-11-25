@@ -5,11 +5,14 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import FormularioContacto from "@/components/forms/FormularioContacto";
 import { empresa } from "@/config/site";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { metadatosPagina } from "@/lib/seo";
 
-export const metadata = {
-  title: "Contacto",
-  description: "Escríbenos por WhatsApp, correo o desde el formulario. Te ayudamos a planear tu viaje.",
-};
+export const metadata = metadatosPagina({
+  titulo: "Contacto",
+  descripcion:
+    "Contacta a Zen Travel Medellín, agencia de viajes en Medellín: WhatsApp +57 320 216 4066, correo zentravelmed@gmail.com o formulario. Te ayudamos a planear tu viaje.",
+  ruta: "/contacto/",
+});
 
 export default function ContactoPage() {
   // Las tarjetas de contacto (las que no tienen dato no se muestran)
@@ -28,7 +31,10 @@ export default function ContactoPage() {
       enlace: `tel:${empresa.telefono.replaceAll(" ", "")}`,
     },
     { icono: Mail, titulo: "Correo", texto: empresa.correo, enlace: `mailto:${empresa.correo}` },
-    { icono: MapPin, titulo: "Ubicación", texto: empresa.ciudad },
+    // Con la ficha de Google creada (config/site.js → fichaGoogle), abre Google Maps
+    empresa.fichaGoogle
+      ? { icono: MapPin, titulo: "Ubicación · Ver en Google Maps", texto: empresa.ciudad, enlace: empresa.fichaGoogle, externo: true }
+      : { icono: MapPin, titulo: "Ubicación", texto: empresa.ciudad },
   ].filter(Boolean);
 
   return (

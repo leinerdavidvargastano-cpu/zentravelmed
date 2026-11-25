@@ -57,7 +57,7 @@ export default function Experiencias() {
             {/* Foto de fondo: crece un poco al pasar el mouse */}
             <Image
               src={t.foto}
-              alt={t.titulo}
+              alt={`${t.titulo}: ${t.texto}`}
               fill
               sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
               className="object-cover transition duration-500 group-hover:scale-110"
