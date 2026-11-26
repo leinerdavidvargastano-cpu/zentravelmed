@@ -2,7 +2,7 @@
 // "use client" porque el menú usa estado (abrir/cerrar en celular)
 // y necesita saber en qué página estamos.
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -22,6 +22,19 @@ const iconos = {
 export default function Navbar() {
   const [abierto, setAbierto] = useState(false); // menú del celular
   const rutaActual = usePathname(); // ej: "/destinos"
+  const barra = useRef(null);
+
+  // Guarda la altura de la barra del menú en la variable CSS --alto-menu.
+  // La portada la usa para ocupar exactamente el resto de la pantalla,
+  // sea cual sea la resolución (el menú cambia de alto según la pantalla).
+  useEffect(() => {
+    const el = barra.current;
+    const medir = () => document.documentElement.style.setProperty("--alto-menu", `${el.offsetHeight}px`);
+    medir();
+    const observador = new ResizeObserver(medir);
+    observador.observe(el);
+    return () => observador.disconnect();
+  }, []);
 
   // Una página está activa si es la actual o una subpágina
   // (ej: /destinos/cartagena también marca "Destinos")
@@ -31,7 +44,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-verde shadow-lg shadow-black/20">
-      <nav className="flex w-full items-center justify-between gap-4 px-4 py-4 md:px-10">
+      <nav ref={barra} className="flex w-full items-center justify-between gap-4 px-4 py-4 md:px-10">
         {/* Logo + nombre. El logo gira un poco al pasar el mouse */}
         <Link href="/" className="group flex items-center gap-3" onClick={() => setAbierto(false)}>
           <Image

@@ -5,6 +5,12 @@
   Cada --color-xxx crea clases de Tailwind:
   bg-verde, text-rosa, border-amarillo, etc.
 */
+/* Alto de la barra del menú: lo actualiza Navbar.jsx al cargar.
+   Este valor (~96 px) se usa mientras tanto. */
+:root {
+  --alto-menu: 96px;
+}
+
 @theme {
   --color-verde: #0a4834;
   --color-rosa: #ebcad0;

@@ -11,7 +11,9 @@ import MapaViajes from "@/components/home/MapaViajes";
 
 export default function Hero() {
   return (
-    <section className="fondo-viaje relative">
+    // Ocupa toda la pantalla que queda debajo del menú (--alto-menu lo mide Navbar.jsx).
+    // "svh" = alto visible real en celulares (sin la barra del navegador).
+    <section className="fondo-viaje relative flex min-h-[calc(100svh-var(--alto-menu))] items-center">
       <div className="relative grid w-full items-center gap-10 px-4 pb-16 pt-10 md:px-10 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:pb-20">
         <div>
           <p className="inline-block rounded-full bg-amarillo px-3 py-1 text-sm font-semibold text-negro">
