@@ -34,9 +34,10 @@ Para publicar de nuevo sin cambios: Actions → "Publicar en Hostinger" → **Ru
 1. Si cambiaste fotos de destinos: `npm run miniaturas`
 2. Compilar: `npm run build`
    (al terminar corre solo `scripts/arreglar-export.mjs`)
-3. Crear el zip (PowerShell, en la carpeta del proyecto):
+3. Crear el zip (PowerShell, en la carpeta del proyecto). Así las rutas quedan
+   sin "./" adelante, que el extractor de Hostinger a veces no procesa bien:
    ```
-   tar.exe -a -c -f zentravelmed-hostinger.zip -C out .
+   cd out; tar.exe -a -c -f ..zentravelmed-hostinger.zip @((Get-ChildItem -Force).Name); cd ..
    ```
 4. hPanel → **Administrador de archivos** → `public_html`:
    - Borrar el contenido viejo (solo la primera vez, después de la copia de seguridad).
