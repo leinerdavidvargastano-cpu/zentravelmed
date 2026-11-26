@@ -25,7 +25,9 @@ export default function Footer() {
             />
             <span className="text-lg font-bold text-rosa">{empresa.nombre}</span>
           </div>
-          <p className="mt-4">{empresa.lema}.</p>
+          <p className="mt-4 font-semibold text-white">{empresa.promesa}</p>
+          <p className="text-sm text-white/60">{empresa.promesaCorta}</p>
+          <p className="mt-3">{empresa.lema}.</p>
           <p className="text-sm">Agencia de viajes en {empresa.ciudad}.</p>
         </div>
 

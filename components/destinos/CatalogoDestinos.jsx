@@ -7,12 +7,13 @@
 
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { SearchX, X } from "lucide-react";
+import { MessageCircle, SearchX, X } from "lucide-react";
 import Buscador from "@/components/ui/Buscador";
 import DestinoCard from "@/components/destinos/DestinoCard";
 import BotonCargarMas from "@/components/destinos/BotonCargarMas";
 import { filtrarDestinos } from "@/lib/destinos";
 import NoEncuentras from "@/components/ui/NoEncuentras";
+import { enlaceWhatsApp } from "@/lib/whatsapp";
 
 // Cuántas tarjetas se muestran al inicio y cuántas más con cada "Cargar más"
 const POR_PAGINA = 12;
@@ -130,19 +131,36 @@ export default function CatalogoDestinos() {
             />
           </>
         ) : (
-          // Cuando no hay resultados
-          <div className="mx-auto max-w-md py-10 text-center">
-            <SearchX size={48} className="mx-auto text-verde/50" />
-            <h2 className="mt-4 text-2xl font-bold text-verde">No encontramos ese destino</h2>
-            <p className="mt-2 text-negro/70">
-              Prueba con otra búsqueda o escríbenos: también armamos viajes a lugares que no
-              están en la lista.
+          // Cuando no hay resultados: invitar a hablar con una persona (no un robot)
+          <div className="mx-auto max-w-2xl rounded-3xl bg-verde px-6 py-12 text-center shadow-xl md:px-12">
+            <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-rosa text-verde">
+              <SearchX size={32} />
+            </span>
+            <h2 className="mt-5 text-3xl font-bold text-rosa md:text-4xl">¿No encontraste lo que buscas?</h2>
+            <p className="mx-auto mt-3 max-w-lg text-lg text-white/85">
+              <strong className="text-amarillo">No te preocupes.</strong>{" "}
+              {q ? <>Aunque «{q}» no está en nuestra lista, </> : null}
+              comunícate con un asesor y te ayudamos a encontrar el destino ideal para ti.
             </p>
+            <p className="mt-2 text-sm text-white/60">Te responde una persona real, nunca un robot.</p>
+            <a
+              href={enlaceWhatsApp(
+                q
+                  ? `Hola, busqué "${q}" en la página y no lo encontré. ¿Me ayudan a armar ese viaje?`
+                  : "Hola, no encontré el destino que busco en la página. ¿Me ayudan?"
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-7 py-4 text-lg font-bold text-white transition hover:scale-105"
+            >
+              <MessageCircle size={22} />
+              Hablar con un asesor
+            </a>
           </div>
         )}
 
-        {/* "¿No encuentras lo que deseas?" (como en la página anterior de la agencia) */}
-        <NoEncuentras />
+        {/* "¿No encuentras lo que deseas?" (solo cuando sí hubo resultados) */}
+        {resultado.length > 0 && <NoEncuentras />}
       </section>
     </main>
   );

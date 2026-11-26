@@ -12,6 +12,8 @@ import { creditoFoto, destinosParecidos, fotoDestino, obtenerDestino } from "@/l
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { metadatosPagina } from "@/lib/seo";
 import DestinoCard from "@/components/destinos/DestinoCard";
+import Destacados from "@/components/destinos/Destacados";
+import { destacados } from "@/data/destacados";
 
 // Crea todas las páginas de destinos de una vez al compilar (build).
 // Así cada página ya está lista y abre al instante.
@@ -30,11 +32,18 @@ export async function generateMetadata({ params }) {
   if (!destino) return { title: "Destino no encontrado" };
   return metadatosPagina({
     titulo: `Viajes a ${destino.nombre}: planes y paquetes`,
-    descripcion: `${destino.descripcion} Arma tu viaje a ${destino.nombre} con hotel, traslados y tours. Cotiza gratis con Zen Travel Medellín, agencia de viajes en Medellín.`,
+    descripcion: `${destino.descripcion}${imperdibles(destino)} Arma tu viaje a ${destino.nombre} con atención 100% humana. Cotiza gratis con Zen Travel Medellín.`,
     ruta: `/destinos/${destino.slug}/`,
     imagen: fotoDestino(destino),
     altImagen: textoFoto(destino),
   });
+}
+
+// " Imperdibles: Castillo San Felipe, Playas e islas y Gastronomía caribeña." (para Google)
+function imperdibles(destino) {
+  const lista = destacados[destino.slug]?.map((d) => d.titulo) ?? [];
+  if (lista.length === 0) return "";
+  return ` Imperdibles: ${lista.slice(0, -1).join(", ")} y ${lista.at(-1)}.`;
 }
 
 // Texto alternativo de la foto (lo leen Google Imágenes y los lectores de pantalla)
@@ -108,6 +117,11 @@ export default async function DestinoPage({ params }) {
             </span>
           </a>
         )}
+      </section>
+
+      {/* ---------- Lo imperdible: 3 cosas destacadas (data/destacados.js) ---------- */}
+      <section className="w-full bg-rosa/30 px-4 py-14 md:px-10">
+        <Destacados destino={destino} />
       </section>
 
       {/* ---------- Contenido ---------- */}

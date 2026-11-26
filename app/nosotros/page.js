@@ -21,6 +21,7 @@ import {
 import { empresa } from "@/config/site";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import RedesSociales from "@/components/ui/RedesSociales";
+import PromesaHumana from "@/components/home/PromesaHumana";
 import { metadatosPagina } from "@/lib/seo";
 
 export const metadata = metadatosPagina({
@@ -174,6 +175,9 @@ export default function NosotrosPage() {
           </div>
         </div>
       </section>
+
+      {/* ---------- Promesa: atención 100% humana ---------- */}
+      <PromesaHumana />
 
       {/* ---------- Cómo trabajamos ---------- */}
       <section className="w-full bg-white px-4 py-20 md:px-10">

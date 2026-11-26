@@ -5,7 +5,11 @@
 
 export const empresa = {
   nombre: "Zen Travel Medellín",
-  lema: "Mundo de experiencias",
+  lema: "Mundo de experiencias", // el del logo
+  // Promesa de la marca: atención 100% humana, sin robots ni respuestas automáticas.
+  // Se muestra en la portada, en Nosotros, en el pie y en Google.
+  promesa: "Viajes hechos por personas, para personas.",
+  promesaCorta: "Cero robots. Cien por ciento tú.",
   ciudad: "Medellín, Colombia",
   correo: "zentravelmed@gmail.com",
   telefono: "+57 320 216 4066", // como se muestra en la página
@@ -41,7 +45,7 @@ export const empresa = {
 export const seo = {
   titulo: "Zen Travel Medellín | Agencia de viajes en Medellín",
   descripcion:
-    "Agencia de viajes en Medellín. Planes y paquetes a Cartagena, San Andrés, el Caribe, Europa y cruceros Royal Caribbean. Asesoría personalizada por WhatsApp. ¡Cotiza gratis!",
+    "Agencia de viajes en Medellín con atención 100% humana: te atiende una persona real, nunca un robot. Planes a Cartagena, San Andrés, el Caribe, Europa y cruceros Royal Caribbean. ¡Cotiza gratis!",
   palabrasClave: [
     "agencia de viajes Medellín",
     "agencia de viajes en Medellín",

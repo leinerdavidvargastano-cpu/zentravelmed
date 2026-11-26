@@ -27,7 +27,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-7">
-            <Buscador compacto />
+            <Buscador soloDestino />
           </div>
         </div>
 
