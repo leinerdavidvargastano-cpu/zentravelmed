@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://zentravelmed.com
+Sitemap: https://zentravelmed.com/sitemap.xml
