@@ -55,14 +55,24 @@ function Grupo({ titulo, lista, mostrar, enlaceMas }) {
   );
 }
 
+// Lee los filtros de la URL (en el navegador) y muestra el catálogo.
 export default function CatalogoDestinos() {
   const params = useSearchParams(); // ej: ?tipo=playa&colombia=24
-  const q = params.get("q") ?? "";
-  const tipo = params.get("tipo") ?? "";
-  const region = params.get("region") ?? "";
-  const verColombia = leerCantidad(params.get("colombia"));
-  const verInternacional = leerCantidad(params.get("internacional"));
+  return (
+    <Catalogo
+      q={params.get("q") ?? ""}
+      tipo={params.get("tipo") ?? ""}
+      region={params.get("region") ?? ""}
+      verColombia={leerCantidad(params.get("colombia"))}
+      verInternacional={leerCantidad(params.get("internacional"))}
+    />
+  );
+}
 
+// El catálogo en sí, sin leer la URL. Sin filtros es lo que se arma al
+// compilar (app/destinos/page.js lo usa mientras carga): así Google recibe
+// el título, el texto y las tarjetas en el HTML, sin esperar al navegador.
+export function Catalogo({ q = "", tipo = "", region = "", verColombia = POR_PAGINA, verInternacional = POR_PAGINA }) {
   const resultado = filtrarDestinos({ q, tipo, region });
   const colombia = resultado.filter((d) => d.region === "colombia");
   const internacionales = resultado.filter((d) => d.region === "internacional");
@@ -86,9 +96,12 @@ export default function CatalogoDestinos() {
     <main className="flex-1">
       {/* Encabezado verde con el buscador */}
       <section className="fondo-viaje w-full px-4 py-14 md:px-10">
-        <h1 className="text-5xl font-bold text-rosa md:text-6xl">Destinos</h1>
-        <p className="mt-3 max-w-2xl text-lg text-white/80">
-          Explora Colombia y el mundo. Filtra por experiencia o región y cotiza tu viaje.
+        <h1 className="text-5xl font-bold text-rosa md:text-6xl">
+          Destinos de viaje <span className="block text-3xl text-white md:text-4xl">en Colombia y el mundo</span>
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg text-white/80">
+          Playas del Caribe, pueblos cafeteros, ciudades con historia, Europa y cruceros. Busca tu
+          destino, filtra por experiencia o región y cotiza tu viaje con una asesora real.
         </p>
         <div className="mt-8">
           {/* "key" hace que el buscador se reinicie con cada nueva búsqueda */}
@@ -118,13 +131,13 @@ export default function CatalogoDestinos() {
         {resultado.length > 0 ? (
           <>
             <Grupo
-              titulo="Colombia"
+              titulo="Destinos en Colombia"
               lista={colombia}
               mostrar={verColombia}
               enlaceMas={enlaceMas("colombia")}
             />
             <Grupo
-              titulo="Internacionales"
+              titulo="Destinos internacionales"
               lista={internacionales}
               mostrar={verInternacional}
               enlaceMas={enlaceMas("internacional")}

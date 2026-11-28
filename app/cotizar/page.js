@@ -57,6 +57,32 @@ export default function CotizarPage() {
           </ol>
         </aside>
       </section>
+
+      {/* Texto para Google: qué pasa después de cotizar */}
+      <section className="w-full bg-gray-50 px-4 py-16 md:px-10">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-3xl font-bold text-verde md:text-4xl">Cotiza tu viaje con una asesora real</h2>
+          <div className="mt-5 space-y-4 text-lg leading-relaxed text-negro/75">
+            <p>
+              Cotizar con Zen Travel Medellín es gratis y sin compromiso. Llena el formulario con el
+              destino, las fechas y el número de viajeros, y cuéntanos lo que tengas en mente: tipo de
+              hotel, presupuesto aproximado, si es una luna de miel o un viaje en familia.
+            </p>
+            <h3 className="pt-2 text-xl font-bold text-verde">¿Qué pasa después de enviar la cotización?</h3>
+            <p>
+              Tu solicitud llega directamente a nuestra asesora, que la revisa personalmente. Te
+              contactamos por WhatsApp o correo con una propuesta a tu medida y, si quieres, la
+              ajustamos juntos hasta que el plan quede perfecto. Nada de respuestas automáticas.
+            </p>
+            <h3 className="pt-2 text-xl font-bold text-verde">¿Qué puedo cotizar?</h3>
+            <p>
+              Viajes nacionales e internacionales, paquetes con hotel y traslados, tours, lunas de
+              miel, viajes en grupo y cruceros por el Caribe. Si tu destino no está en la lista,
+              escríbelo en los comentarios y lo armamos contigo.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

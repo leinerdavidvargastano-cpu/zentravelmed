@@ -1,6 +1,7 @@
 // Página /mapa: todos los destinos en un mapa interactivo.
 
 import MapaCargador from "@/components/mapa/MapaCargador";
+import Link from "next/link";
 import { metadatosPagina } from "@/lib/seo";
 
 export const metadata = metadatosPagina({
@@ -22,6 +23,26 @@ export default function MapaPage() {
 
       <section className="w-full bg-gray-50 px-4 py-10 md:px-10">
         <MapaCargador />
+      </section>
+
+      {/* Texto para Google */}
+      <section className="w-full bg-white px-4 py-16 md:px-10">
+        <div className="mx-auto max-w-4xl space-y-4 text-lg leading-relaxed text-negro/75">
+          <h2 className="text-3xl font-bold text-verde md:text-4xl">Planea tu viaje con el mapa</h2>
+          <p>
+            En este mapa están todos los destinos que organiza Zen Travel Medellín, agencia de viajes en
+            Medellín: los puntos verdes son destinos en Colombia y los amarillos, destinos
+            internacionales. Toca cualquier punto para ver una foto, una descripción corta y el
+            enlace a la página del destino.
+          </p>
+          <p>
+            Es una forma fácil de combinar lugares cercanos en un mismo viaje, por ejemplo Cartagena
+            con las Islas del Rosario, Santa Marta con el Parque Tayrona y Minca, o Salento con Filandia
+            en el Eje Cafetero. Cuando tengas tu ruta,{" "}
+            <Link href="/cotizar" className="font-semibold text-verde underline">cotiza tu viaje</Link> y te
+            ayudamos a armarlo.
+          </p>
+        </div>
       </section>
     </main>
   );

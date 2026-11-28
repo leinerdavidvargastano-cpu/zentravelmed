@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Propuesta de portada · Zen Travel Medellín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Onest:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --verde: #0a4834;        /* marca */
+    --verde-noche: #062e20;  /* profundidad: menú, sombras */
+    --rosa: #ebcad0;         /* marca */
+    --amarillo: #d3c511;     /* marca, solo para la acción principal */
+    --papel: #fbf5f2;        /* postales */
+    --tinta: #1c2a23;        /* texto sobre papel */
+
+    --f-titulo: "Young Serif", Georgia, serif;
+    --f-texto: "Onest", system-ui, sans-serif;
+    --f-mano: "Kalam", cursive;
+
+    /* Escala tipográfica (razón ~1.25) */
+    --t-sm: 0.875rem;
+    --t-base: 1.0625rem;
+    --t-lg: 1.25rem;
+    --t-xl: clamp(2.6rem, 1.6rem + 3.6vw, 4.75rem);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: var(--f-texto);
+    font-size: var(--t-base);
+    line-height: 1.55;
+    color: var(--papel);
+    background: var(--verde);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; border-radius: 6px; }
+
+  /* ---------- Menú ---------- */
+  .menu {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--verde-noche);
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
+  }
+  .marca { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+  .marca img { width: 48px; height: 48px; border-radius: 50%; background: #fff; }
+  .marca b { display: block; font-family: var(--f-titulo); font-weight: 400; font-size: 1.2rem; color: var(--rosa); line-height: 1.1; }
+  .marca small { display: block; font-size: 0.8rem; color: rgb(251 245 242 / 0.65); }
+  .menu nav { display: flex; gap: 1.75rem; }
+  .menu nav a {
+    text-decoration: none; font-weight: 500; font-size: 0.975rem;
+    color: rgb(251 245 242 / 0.78);
+    padding: 0.35rem 0; border-bottom: 2px solid transparent;
+  }
+  .menu nav a:hover { color: var(--papel); }
+  .menu nav a[aria-current="page"] { color: var(--papel); border-color: var(--amarillo); }
+  .menu .cotizar {
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    color: var(--papel); border: 1.5px solid rgb(251 245 242 / 0.35);
+    padding: 0.55rem 1.1rem; border-radius: 999px;
+  }
+  .menu .cotizar:hover { border-color: var(--papel); }
+
+  /* ---------- Portada ---------- */
+  .portada {
+    min-height: calc(100svh - 74px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+    max-width: 1440px; margin: 0 auto;
+  }
+
+  .ubicacion {
+    margin: 0 0 1.25rem;
+    font-size: var(--t-sm); font-weight: 600; color: var(--rosa);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .ubicacion::before {
+    content: ""; width: 1.75rem; height: 2px; background: var(--rosa);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--f-titulo); font-weight: 400;
+    font-size: var(--t-xl); line-height: 1.04; letter-spacing: -0.015em;
+    max-width: 12ch;
+    text-wrap: balance;
+  }
+  .bajada {
+    margin: 1.5rem 0 0; max-width: 46ch;
+    font-size: var(--t-lg); line-height: 1.5; color: rgb(251 245 242 / 0.82);
+  }
+
+  /* Formulario en forma de frase: se lee como un mensaje para la asesora */
+  .frase {
+    margin-top: 2.25rem; max-width: 34rem;
+    background: var(--papel); color: var(--tinta);
+    border-radius: 18px; padding: 1.5rem 1.6rem 1.4rem;
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.55);
+  }
+  .frase p {
+    margin: 0; font-size: 1.3rem; line-height: 2.1;
+  }
+  .campo {
+    font: inherit; color: var(--verde); font-weight: 600;
+    background: transparent; border: 0;
+    border-bottom: 2px dashed rgb(10 72 52 / 0.45);
+    padding: 0 0.15rem; cursor: pointer;
+    appearance: none; -webkit-appearance: none;
+  }
+  .campo:hover, .campo:focus { border-bottom-style: solid; border-color: var(--verde); outline: none; }
+  .campo:focus-visible { background: rgb(211 197 17 / 0.22); }
+  .frase footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid rgb(28 42 35 / 0.12);
+  }
+  .enviar {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font: inherit; font-weight: 700; font-size: 1.05rem;
+    background: var(--amarillo); color: var(--tinta);
+    border: 0; border-radius: 999px; padding: 0.85rem 1.4rem;
+    text-decoration: none; cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .enviar:hover { transform: translateY(-1px); }
+  .enviar svg { width: 20px; height: 20px; }
+  .quien {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: var(--t-sm); color: rgb(28 42 35 / 0.72); line-height: 1.35;
+  }
+  .quien .inicial {
+    flex: none; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--rosa); color: var(--verde); font-family: var(--f-titulo); font-size: 1rem;
+  }
+  .quien b { color: var(--tinta); font-weight: 600; }
+
+  /* ---------- Postales ---------- */
+  .postales { position: relative; }
+  .pila {
+    position: relative;
+    aspect-ratio: 5 / 4.4;
+    max-width: 600px; margin-left: auto;
+  }
+  .postal {
+    position: absolute; inset: 0;
+    margin: 0;
+    background: var(--papel); color: var(--tinta);
+    padding: 14px 14px 0;
+    border-radius: 6px;
+    box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.18);
+    display: grid; grid-template-rows: 1fr auto;
+    transform-origin: 50% 80%;
+    transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s ease;
+  }
+  .postal img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+  .postal figcaption {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem;
+    padding: 0.9rem 0.4rem 1rem 0.35rem;
+  }
+  .nota { font-family: var(--f-mano); font-size: 1.3rem; line-height: 1.2; color: #23463a; }
+  .nota span { display: block; font-size: 1rem; color: rgb(28 42 35 / 0.6); margin-top: 0.25rem; }
+  .sello { width: 86px; height: 86px; color: var(--verde); opacity: 0.85; transform: rotate(-12deg); }
+
+  /* posición en la pila (la controla el script con data-pos) */
+  .postal[data-pos="0"] { z-index: 3; transform: rotate(-2deg); }
+  .postal[data-pos="1"] { z-index: 2; transform: translate(18px, -14px) rotate(4deg); }
+  .postal[data-pos="2"] { z-index: 1; transform: translate(-16px, -24px) rotate(-7deg); }
+  .postal[data-pos="oculta"] { z-index: 0; transform: translate(0, -24px) rotate(-7deg); opacity: 0; }
+  .postal[data-pos="0"].sale { transform: translate(-115%, 30px) rotate(-16deg); opacity: 0; }
+
+  .controles {
+    display: flex; align-items: center; justify-content: flex-end; gap: 1rem;
+    margin-top: 1.6rem; max-width: 600px; margin-left: auto;
+    font-size: var(--t-sm); color: rgb(251 245 242 / 0.75);
+  }
+  .controles button {
+    font: inherit; font-weight: 600; color: var(--papel);
+    background: transparent; border: 1.5px solid rgb(251 245 242 / 0.35);
+    border-radius: 999px; padding: 0.55rem 1rem; cursor: pointer;
+  }
+  .controles button:hover { border-color: var(--papel); }
+  .controles .usar { background: var(--papel); color: var(--verde); border-color: var(--papel); }
+
+  /* Entrada: las postales se "reparten" una sola vez al cargar */
+  @media (prefers-reduced-motion: no-preference) {
+    .pila .postal { animation: repartir .8s cubic-bezier(.2,.8,.2,1) both; }
+    .pila .postal[data-pos="2"] { animation-delay: .05s; }
+    .pila .postal[data-pos="1"] { animation-delay: .2s; }
+    .pila .postal[data-pos="0"] { animation-delay: .35s; }
+    @keyframes repartir {
+      from { opacity: 0; translate: 40px 60px; rotate: 10deg; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .postal, .enviar { transition: none; }
+  }
+
+  /* ---------- Cómo funciona (es una secuencia real, por eso va numerado) ---------- */
+  .pasos {
+    background: var(--papel); color: var(--tinta);
+    padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 5vw, 4rem);
+  }
+  .pasos-in { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 5rem); }
+  .pasos h2 { margin: 0; font-family: var(--f-titulo); font-weight: 400; font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.6rem); line-height: 1.1; color: var(--verde); }
+  .pasos h2 + p { margin: 1rem 0 0; color: rgb(28 42 35 / 0.75); max-width: 32ch; }
+  .pasos ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; counter-reset: paso; }
+  .pasos li { counter-increment: paso; border-top: 2px solid var(--verde); padding-top: 1.1rem; }
+  .pasos li::before { content: counter(paso); font-family: var(--f-titulo); font-size: 2.2rem; color: var(--verde); line-height: 1; display: block; margin-bottom: 0.9rem; }
+  .pasos h3 { margin: 0 0 0.4rem; font-size: 1.1rem; font-weight: 700; }
+  .pasos li p { margin: 0; color: rgb(28 42 35 / 0.75); max-width: 30ch; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .menu nav { display: none; }
+  }
+  @media (max-width: 900px) {
+    .portada { grid-template-columns: 1fr; min-height: auto; }
+    .pila, .controles { margin-inline: auto; }
+    h1 { max-width: 14ch; }
+    .pasos-in { grid-template-columns: 1fr; }
+    .pasos ol { grid-template-columns: 1fr; gap: 1.75rem; }
+  }
+  @media (max-width: 520px) {
+    .marca small { display: none; }
+    .frase { padding: 1.25rem; }
+    .frase p { font-size: 1.15rem; }
+    .nota { font-size: 1.1rem; }
+    .sello { width: 64px; height: 64px; }
+    .controles { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="menu">
+  <a class="marca" href="#">
+    <img src="/logo.webp" alt="" />
+    <span><b>Zen Travel Medellín</b><small>Mundo de experiencias</small></span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="#" aria-current="page">Inicio</a>
+    <a href="#">Destinos</a>
+    <a href="#">Paquetes turísticos</a>
+    <a href="#">Mapa</a>
+    <a href="#">Nosotros</a>
+    <a href="#">Contacto</a>
+  </nav>
+  <a class="cotizar" href="#">Cotizar gratis</a>
+</header>
+
+<main>
+  <section class="portada">
+    <div>
+      <p class="ubicacion">Agencia de viajes en Medellín</p>
+      <h1>Viajes hechos por personas, para personas.</h1>
+      <p class="bajada">Cuéntanos a dónde quieres ir. Dayana te responde por WhatsApp con un plan armado para ti, sin robots ni respuestas automáticas.</p>
+
+      <form class="frase" id="frase" aria-label="Cuéntanos tu viaje">
+        <p>
+          Hola, quiero ir a
+          <select class="campo" id="destino" aria-label="Destino">
+            <option>Cartagena</option>
+            <option>San Andrés</option>
+            <option>Guatapé</option>
+            <option>Parque Tayrona</option>
+            <option>Cusco</option>
+            <option>Europa</option>
+            <option>un crucero</option>
+            <option>donde me recomiendes</option>
+          </select>
+          en
+          <select class="campo" id="mes" aria-label="Mes del viaje">
+            <option>enero</option><option>febrero</option><option>marzo</option><option>abril</option>
+            <option>mayo</option><option>junio</option><option>julio</option><option>agosto</option>
+            <option>septiembre</option><option>octubre</option><option>noviembre</option><option selected>diciembre</option>
+          </select>
+          y somos
+          <select class="campo" id="personas" aria-label="Número de viajeros">
+            <option>1 persona</option><option selected>2 personas</option><option>3 personas</option>
+            <option>4 personas</option><option>5 o más</option>
+          </select>.
+        </p>
+        <footer>
+          <a class="enviar" id="enviar" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            Enviar a Dayana
+          </a>
+          <div class="quien">
+            <span class="inicial" aria-hidden="true">D</span>
+            <span><b>Dayana Ahumada</b><br />te responde en persona</span>
+          </div>
+        </footer>
+      </form>
+    </div>
+
+    <div class="postales">
+      <div class="pila" id="pila" aria-live="polite"></div>
+      <div class="controles">
+        <span id="contador">1 de 5</span>
+        <button type="button" class="usar" id="usar">Quiero ir aquí</button>
+        <button type="button" id="otra">Ver otra postal</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pasos">
+    <div class="pasos-in">
+      <div>
+        <h2>Así planeamos tu viaje</h2>
+        <p>Siempre hablas con la misma persona, desde el primer mensaje hasta que vuelves a casa.</p>
+      </div>
+      <ol>
+        <li><h3>Nos escribes</h3><p>Dinos a dónde, cuándo y con quién. Si no sabes a dónde, también sirve.</p></li>
+        <li><h3>Armamos tu plan</h3><p>Te enviamos opciones de vuelos, hotel y tours con el precio completo.</p></li>
+        <li><h3>Viajas acompañado</h3><p>Si algo cambia durante el viaje, tienes a quién escribirle.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Postales: foto real del destino + una recomendación escrita por la asesora.
+  // (Las notas son de ejemplo: la idea es que Dayana escriba las suyas.)
+  const postales = [
+    { destino: "Cartagena", foto: "cartagena", nota: "Sube al Castillo San Felipe temprano, antes del calor.", ruta: "MEDELLÍN · CARTAGENA" },
+    { destino: "San Andrés", foto: "san-andres", nota: "No te pierdas Haynes Cay: caminas en el mar entre mantarrayas.", ruta: "MEDELLÍN · SAN ANDRÉS" },
+    { destino: "Guatapé", foto: "guatape", nota: "Son más de 700 escalones. Te prometo que valen cada uno.", ruta: "MEDELLÍN · GUATAPÉ" },
+    { destino: "Parque Tayrona", foto: "parque-tayrona", nota: "Llega a Cabo San Juan temprano y quédate a ver el atardecer.", ruta: "MEDELLÍN · TAYRONA" },
+    { destino: "Cusco", foto: "cusco", nota: "Tómate el primer día con calma: la altura se siente.", ruta: "MEDELLÍN · CUSCO" },
+  ];
+
+  const sello = (ruta) => `
+    <svg class="sello" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><path id="c-${ruta.length}" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
+      <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text font-family="Onest, sans-serif" font-size="9.5" font-weight="700" fill="currentColor" letter-spacing="1.2">
+        <textPath href="#c-${ruta.length}" startOffset="50%" text-anchor="middle">${ruta}</textPath>
+      </text>
+      <text x="50" y="47" text-anchor="middle" font-family="Young Serif, serif" font-size="13" fill="currentColor">Zen</text>
+      <text x="50" y="61" text-anchor="middle" font-family="Onest, sans-serif" font-size="8" font-weight="600" fill="currentColor">TRAVEL</text>
+    </svg>`;
+
+  const pila = document.getElementById("pila");
+  postales.forEach((p, i) => {
+    const fig = document.createElement("figure");
+    fig.className = "postal";
+    fig.innerHTML = `
+      <img src="/multimedia/destinos/${p.foto}.jpg" alt="${p.destino}" />
+      <figcaption>
+        <p class="nota" style="margin:0">${p.nota}<span>— Dayana, sobre ${p.destino}</span></p>
+        ${sello(p.ruta)}
+      </figcaption>`;
+    pila.appendChild(fig);
+  });
+
+  let actual = 0;
+  const figs = [...pila.children];
+  function ordenar() {
+    figs.forEach((f, i) => {
+      const pos = (i - actual + figs.length) % figs.length;
+      f.dataset.pos = pos < 3 ? String(pos) : "oculta";
+      f.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
+    });
+    document.getElementById("contador").textContent = `${actual + 1} de ${figs.length}`;
+  }
+  ordenar();
+
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("otra").addEventListener("click", () => {
+    const arriba = figs[actual];
+    const siguiente = () => { arriba.classList.remove("sale"); actual = (actual + 1) % figs.length; ordenar(); };
+    if (reducir) return siguiente();
+    arriba.classList.add("sale");
+    setTimeout(siguiente, 380);
+  });
+
+  // "Quiero ir aquí" pasa el destino de la postal a la frase
+  const selDestino = document.getElementById("destino");
+  document.getElementById("usar").addEventListener("click", () => {
+    selDestino.value = postales[actual].destino;
+    actualizarEnlace();
+    selDestino.focus();
+  });
+
+  // El botón abre WhatsApp con la frase ya escrita
+  function actualizarEnlace() {
+    const d = selDestino.value, m = document.getElementById("mes").value, n = document.getElementById("personas").value;
+    const texto = `Hola, quiero ir a ${d} en ${m} y somos ${n}.`;
+    document.getElementById("enviar").href = "https://wa.me/573202164066?text=" + encodeURIComponent(texto);
+  }
+  document.getElementById("frase").addEventListener("change", actualizarEnlace);
+  actualizarEnlace();
+
+  // Ajusta el ancho de cada lista desplegable a su texto, para que la frase se lea seguida
+  document.querySelectorAll(".campo").forEach((s) => {
+    const medir = () => { s.style.width = (s.options[s.selectedIndex].text.length + 0.6) + "ch"; };
+    s.addEventListener("change", medir); medir();
+  });
+  document.getElementById("usar").addEventListener("click", () => selDestino.dispatchEvent(new Event("change")));
+</script>
+</body>
+</html>

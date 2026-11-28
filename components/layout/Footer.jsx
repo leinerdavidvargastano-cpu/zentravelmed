@@ -1,5 +1,8 @@
 // Pie de página. No necesita "use client" porque no tiene estado:
 // solo muestra información.
+// Los títulos de las columnas son <p> (no <h2>): así no ensucian la
+// estructura de títulos que Google lee en cada página.
+// "Destinos populares" agrega enlaces internos a los destinos más buscados.
 
 import Link from "next/link";
 import Image from "next/image";
@@ -7,18 +10,31 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import { empresa, enlaces } from "@/config/site";
 import RedesSociales from "@/components/ui/RedesSociales";
 
+const populares = [
+  { nombre: "Cartagena", ruta: "/destinos/cartagena" },
+  { nombre: "San Andrés", ruta: "/destinos/san-andres" },
+  { nombre: "Santa Marta", ruta: "/destinos/santa-marta" },
+  { nombre: "Eje Cafetero", ruta: "/destinos/salento" },
+  { nombre: "Cancún", ruta: "/destinos/cancun" },
+  { nombre: "Punta Cana", ruta: "/destinos/punta-cana" },
+  { nombre: "Cruceros por el Caribe", ruta: "/destinos/cruceros-caribe" },
+  { nombre: "Europa: España", ruta: "/destinos/espana" },
+];
+
+const tituloColumna = "font-semibold text-rosa";
+
 export default function Footer() {
   const anio = new Date().getFullYear();
 
   return (
     <footer className="bg-negro text-white/70">
-      <div className="grid w-full gap-10 px-4 py-12 md:grid-cols-3 md:px-10">
+      <div className="grid w-full gap-10 px-4 py-12 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
         {/* Columna 1: logo y lema */}
         <div>
           <div className="flex items-center gap-3">
             <Image
               src="/logo.webp"
-              alt="Logo Zen Travel Medellín"
+              alt="Logo de Zen Travel Medellín, agencia de viajes"
               width={56}
               height={56}
               className="rounded-full bg-white"
@@ -31,8 +47,8 @@ export default function Footer() {
         </div>
 
         {/* Columna 2: páginas */}
-        <div>
-          <h2 className="font-semibold text-rosa">Páginas</h2>
+        <nav aria-label="Páginas del sitio">
+          <p className={tituloColumna}>Páginas</p>
           <ul className="mt-4 space-y-2">
             {enlaces.map((enlace) => (
               <li key={enlace.ruta}>
@@ -47,11 +63,25 @@ export default function Footer() {
               </Link>
             </li>
           </ul>
-        </div>
+        </nav>
 
-        {/* Columna 3: contacto */}
+        {/* Columna 3: destinos más buscados (enlaces internos) */}
+        <nav aria-label="Destinos populares">
+          <p className={tituloColumna}>Destinos populares</p>
+          <ul className="mt-4 space-y-2">
+            {populares.map((d) => (
+              <li key={d.ruta}>
+                <Link href={d.ruta} className="hover:text-amarillo">
+                  Viajes a {d.nombre}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Columna 4: contacto */}
         <div>
-          <h2 className="font-semibold text-rosa">Contacto</h2>
+          <p className={tituloColumna}>Contacto</p>
           <ul className="mt-4 space-y-3">
             <li className="flex items-center gap-2">
               <Mail size={18} className="text-amarillo" />
@@ -75,14 +105,14 @@ export default function Footer() {
           </ul>
 
           {/* Redes: solo aparecen las que tengan enlace (config/site.js) */}
-          <h2 className="mt-6 font-semibold text-rosa">Síguenos</h2>
+          <p className={`mt-6 ${tituloColumna}`}>Síguenos</p>
           <RedesSociales className="mt-3" />
         </div>
       </div>
 
       {/* Franja final */}
       <div className="border-t border-white/10 py-4 text-center text-sm">
-        © {anio} {empresa.nombre}. Todos los derechos reservados.
+        © {anio} {empresa.nombre} · Agencia de viajes en Medellín, Colombia. Todos los derechos reservados.
       </div>
     </footer>
   );

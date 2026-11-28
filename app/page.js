@@ -6,6 +6,7 @@ import PromesaHumana from "@/components/home/PromesaHumana";
 import Experiencias from "@/components/home/Experiencias";
 import Cruceros from "@/components/home/Cruceros";
 import Hablamos from "@/components/home/Hablamos";
+import AgenciaMedellin from "@/components/home/AgenciaMedellin";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <PromesaHumana />
       <Experiencias />
       <Cruceros />
+      <AgenciaMedellin />
       <Hablamos />
     </main>
   );

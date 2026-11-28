@@ -13,6 +13,7 @@ import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { metadatosPagina } from "@/lib/seo";
 import DestinoCard from "@/components/destinos/DestinoCard";
 import Destacados from "@/components/destinos/Destacados";
+import GuiaDestino from "@/components/destinos/GuiaDestino";
 import { destacados } from "@/data/destacados";
 
 // Crea todas las páginas de destinos de una vez al compilar (build).
@@ -130,6 +131,9 @@ export default async function DestinoPage({ params }) {
         <div>
           <h2 className="text-3xl font-bold text-verde">Sobre {destino.nombre}</h2>
           <p className="mt-4 max-w-2xl text-xl leading-relaxed text-negro/80">{destino.descripcion}</p>
+
+          {/* Descripción, qué hacer y para quién es perfecto (data/guias.js) */}
+          <GuiaDestino destino={destino} />
 
           {/* Experiencias: cada una lleva al catálogo filtrado */}
           <h3 className="mt-10 text-xl font-bold text-verde">Experiencias</h3>
