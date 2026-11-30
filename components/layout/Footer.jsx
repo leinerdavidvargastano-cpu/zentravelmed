@@ -111,8 +111,17 @@ export default function Footer() {
       </div>
 
       {/* Franja final */}
-      <div className="border-t border-white/10 py-4 text-center text-sm">
-        © {anio} {empresa.nombre} · Agencia de viajes en Medellín, Colombia. Todos los derechos reservados.
+      <div className="border-t border-white/10 px-4 py-4 text-center text-sm">
+        <p>
+          © {anio} {empresa.nombre} · Agencia de viajes en Medellín, Colombia. Todos los derechos reservados.
+        </p>
+        {/* Crédito de quien desarrolló la página */}
+        <p className="mt-2 text-xs text-white/50">
+          Página desarrollada por <span className="font-semibold text-white/70">TanoSoft</span> ·{" "}
+          <a href="mailto:tanosoft2002@gmail.com" className="hover:text-amarillo">
+            tanosoft2002@gmail.com
+          </a>
+        </p>
       </div>
     </footer>
   );
