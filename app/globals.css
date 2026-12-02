@@ -103,6 +103,74 @@
   }
 }
 
+/*
+  Olas del mar debajo de la barra del menú (en vez de un borde recto).
+  Son dos capas de olas que se repiten de lado a lado:
+  - la de atrás es rosa y se mueve despacio hacia la derecha,
+  - la de adelante es verde y se mueve aún más despacio hacia la izquierda.
+  Cuelgan debajo del menú sin empujar el contenido.
+  La sombra va dibujada dentro de cada ola (copias oscuras y transparentes
+  corridas hacia abajo). No se usa "filter: drop-shadow" porque dejaba
+  una línea recta en el borde de abajo.
+  Si la persona pidió "menos movimiento" en su sistema, las olas se quedan quietas.
+  Uso: <div className="olas-menu" aria-hidden="true" /> dentro del <header>.
+*/
+.olas-menu {
+  position: absolute;
+  /* Se meten 3 px dentro de la barra para que no se vea una línea
+     entre el menú y las olas (el borde de arriba queda verde sobre verde). */
+  top: calc(100% - 3px);
+  left: 0;
+  right: 0;
+  height: 33px;
+  pointer-events: none;
+  /* Capa propia: evita una línea fina en el borde de abajo
+     en pantallas con zoom (125 %, 150 %...) */
+  will-change: transform;
+}
+
+.olas-menu::before,
+.olas-menu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+}
+
+/* Ola de atrás: rosa de la marca, más alta y más ancha */
+.olas-menu::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cg fill='%23000'%3E%3Cpath transform='translate(0 2)' fill-opacity='.08' d='M0 0H240V16Q180 32 120 16T0 16Z'/%3E%3Cpath transform='translate(0 4)' fill-opacity='.06' d='M0 0H240V16Q180 32 120 16T0 16Z'/%3E%3C/g%3E%3Cpath d='M0 0H240V16Q180 32 120 16T0 16Z' fill='%23ebcad0'/%3E%3C/svg%3E");
+  background-size: 240px 100%;
+  /* Empieza más abajo, escondida detrás de la parte sólida de la ola verde,
+     para que el rosa no se asome por el borde de arriba */
+  top: 3px;
+  opacity: 0.92;
+  animation: olas-derecha 9s linear infinite;
+}
+
+/* Ola de adelante: sólida, del mismo verde que el menú */
+.olas-menu::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 30' preserveAspectRatio='none'%3E%3Cg fill='%23000'%3E%3Cpath transform='translate(0 3)' fill-opacity='.14' d='M0 0H160V10Q120 22 80 10T0 10Z'/%3E%3Cpath transform='translate(0 6)' fill-opacity='.08' d='M0 0H160V10Q120 22 80 10T0 10Z'/%3E%3C/g%3E%3Cpath d='M0 0H160V10Q120 22 80 10T0 10Z' fill='%230a4834'/%3E%3C/svg%3E");
+  background-size: 160px 100%;
+  animation: olas-izquierda 14s linear infinite;
+}
+
+@keyframes olas-derecha {
+  to { background-position-x: 240px; }
+}
+
+@keyframes olas-izquierda {
+  to { background-position-x: -160px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .olas-menu::before,
+  .olas-menu::after {
+    animation: none;
+  }
+}
+
 body {
   background: #ffffff;
   color: var(--color-negro);

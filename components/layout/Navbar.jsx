@@ -43,7 +43,8 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-verde shadow-lg shadow-black/20">
+    // Sin sombra recta: la sombra la ponen las olas de abajo (.olas-menu en globals.css)
+    <header className="sticky top-0 z-50 bg-verde">
       <nav ref={barra} className="flex w-full items-center justify-between gap-4 px-4 py-4 md:px-10">
         {/* Logo + nombre. El logo gira un poco al pasar el mouse */}
         <Link href="/" className="group flex items-center gap-3" onClick={() => setAbierto(false)}>
@@ -141,6 +142,9 @@ export default function Navbar() {
           </ul>
         </div>
       </div>
+
+      {/* Borde de abajo en forma de olas del mar (decorativo) */}
+      <div className="olas-menu" aria-hidden="true" />
     </header>
   );
 }
