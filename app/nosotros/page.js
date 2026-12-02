@@ -23,6 +23,7 @@ import { enlaceWhatsApp } from "@/lib/whatsapp";
 import RedesSociales from "@/components/ui/RedesSociales";
 import PromesaHumana from "@/components/home/PromesaHumana";
 import { metadatosPagina } from "@/lib/seo";
+import { fotoMundoDeExperiencias } from "@/data/galerias";
 
 export const metadata = metadatosPagina({
   titulo: "Nosotros: tu agencia de viajes en Medellín",
@@ -231,6 +232,17 @@ export default function NosotrosPage() {
             </div>
           </div>
         </div>
+
+        {/* Banner de la marca con las 4 experiencias */}
+        <Image
+          src={fotoMundoDeExperiencias.foto}
+          alt={fotoMundoDeExperiencias.alt}
+          width={fotoMundoDeExperiencias.ancho}
+          height={fotoMundoDeExperiencias.alto}
+          loading="lazy"
+          sizes="(min-width: 1280px) 1200px, 100vw"
+          className="mx-auto mt-14 h-auto w-full max-w-6xl rounded-3xl shadow-2xl shadow-black/40"
+        />
       </section>
 
       {/* ---------- Certificación ---------- */}

@@ -6,6 +6,8 @@
 import { empresa, seo } from "@/config/site";
 import { destinos } from "@/data/destinos";
 import { fotoDestino } from "@/lib/destinos";
+import { videos } from "@/data/videos";
+import { barcosCelebrity, fotoFantasiaEuropa, fotoMundoDeExperiencias, fotosRoyalCaribbean, galeriasDestinos } from "@/data/galerias";
 
 export const dynamic = "force-static"; // la página es estática (Hostinger)
 
@@ -15,11 +17,11 @@ export default function sitemap() {
   const hoy = new Date();
 
   const paginas = [
-    { ruta: "/", prioridad: 1, frecuencia: "weekly", fotos: [seo.imagen] },
+    { ruta: "/", prioridad: 1, frecuencia: "weekly", fotos: [seo.imagen, ...fotosRoyalCaribbean.slice(0, 6).map((f) => f.foto), ...barcosCelebrity.map((f) => f.foto)] },
     { ruta: "/destinos/", prioridad: 0.9, frecuencia: "weekly" },
-    { ruta: "/paquetes/", prioridad: 0.9, frecuencia: "weekly" },
+    { ruta: "/paquetes/", prioridad: 0.9, frecuencia: "weekly", fotos: [fotoFantasiaEuropa.foto] },
     { ruta: "/cotizar/", prioridad: 0.8, frecuencia: "monthly" },
-    { ruta: "/nosotros/", prioridad: 0.7, frecuencia: "monthly", fotos: ["/multimedia/fotos/certificacion_zen_travel_med.webp"] },
+    { ruta: "/nosotros/", prioridad: 0.7, frecuencia: "monthly", fotos: ["/multimedia/fotos/certificacion_zen_travel_med.webp", fotoMundoDeExperiencias.foto] },
     { ruta: "/contacto/", prioridad: 0.7, frecuencia: "monthly" },
     { ruta: "/mapa/", prioridad: 0.5, frecuencia: "monthly" },
   ];
@@ -31,13 +33,23 @@ export default function sitemap() {
       changeFrequency: p.frecuencia,
       priority: p.prioridad,
       ...(p.fotos && { images: p.fotos.map(url) }),
+      // Los videos de la portada (data/videos.js), para Google Videos
+      ...(p.ruta === "/" && {
+        videos: videos.map((v) => ({
+          title: v.titulo,
+          description: v.descripcion,
+          thumbnail_loc: url(v.portada),
+          content_loc: url(v.video),
+          publication_date: v.fecha,
+        })),
+      }),
     })),
     ...destinos.map((d) => ({
       url: url(`/destinos/${d.slug}/`),
       lastModified: hoy,
       changeFrequency: "monthly",
       priority: 0.8,
-      images: [url(fotoDestino(d))],
+      images: [fotoDestino(d), ...(galeriasDestinos[d.slug]?.map((f) => f.foto) ?? [])].map(url),
     })),
   ];
 }

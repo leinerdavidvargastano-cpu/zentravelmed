@@ -15,6 +15,8 @@ import DestinoCard from "@/components/destinos/DestinoCard";
 import Destacados from "@/components/destinos/Destacados";
 import GuiaDestino from "@/components/destinos/GuiaDestino";
 import { destacados } from "@/data/destacados";
+import { galeriasDestinos } from "@/data/galerias";
+import Galeria from "@/components/ui/Galeria";
 
 // Crea todas las páginas de destinos de una vez al compilar (build).
 // Así cada página ya está lista y abre al instante.
@@ -65,6 +67,7 @@ export default async function DestinoPage({ params }) {
   const parecidos = destinosParecidos(destino);
   const esColombia = destino.region === "colombia";
   const mensaje = `Hola, quiero cotizar un viaje a ${destino.nombre}.`;
+  const galeria = galeriasDestinos[destino.slug];
 
   return (
     <main className="flex-1">
@@ -124,6 +127,19 @@ export default async function DestinoPage({ params }) {
       <section className="w-full bg-rosa/30 px-4 py-14 md:px-10">
         <Destacados destino={destino} />
       </section>
+
+      {/* ---------- Galería de fotos (solo si el destino tiene, data/galerias.js) ---------- */}
+      {galeria && (
+        <section className="w-full bg-white px-4 py-14 md:px-10">
+          <h2 className="text-3xl font-bold text-verde">Fotos de {destino.nombre}</h2>
+          <p className="mt-3 max-w-2xl text-lg text-gray-600">
+            Así se ve tu próximo viaje. Haz clic en una foto para verla en grande.
+          </p>
+          <div className="mt-8">
+            <Galeria fotos={galeria} />
+          </div>
+        </section>
+      )}
 
       {/* ---------- Contenido ---------- */}
       <section className="grid w-full gap-10 px-4 py-14 md:px-10 lg:grid-cols-[1fr_380px]">
