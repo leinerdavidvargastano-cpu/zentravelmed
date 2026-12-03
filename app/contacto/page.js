@@ -10,12 +10,14 @@ import { preguntasAgencia } from "@/data/preguntas";
 import { empresa } from "@/config/site";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { metadatosPagina } from "@/lib/seo";
+import { palabrasClave } from "@/data/palabras-clave";
 
 export const metadata = metadatosPagina({
-  titulo: "Contacto",
+  titulo: "Contacto: agencia de viajes en Medellín",
   descripcion:
     "Contacta a Zen Travel Medellín, agencia de viajes en Medellín: WhatsApp +57 320 216 4066, correo zentravelmed@gmail.com o formulario. Te ayudamos a planear tu viaje.",
   ruta: "/contacto/",
+  palabrasClave: palabrasClave.contacto,
 });
 
 export default function ContactoPage() {
@@ -44,9 +46,12 @@ export default function ContactoPage() {
   return (
     <main className="flex-1">
       <section className="fondo-viaje w-full px-4 pb-32 pt-14 md:px-10">
-        <h1 className="text-5xl font-bold text-rosa md:text-6xl">Contáctanos</h1>
+        <h1 className="text-5xl font-bold text-rosa md:text-6xl">
+          Contáctanos <span className="block text-3xl text-white md:text-4xl">tu agencia de viajes en Medellín</span>
+        </h1>
         <p className="mt-3 max-w-2xl text-lg text-white/80">
-          ¿Tienes preguntas? Escríbenos y te respondemos lo antes posible.
+          ¿Tienes preguntas? Escríbenos por WhatsApp, correo o el formulario y una persona real te
+          responde lo antes posible.
         </p>
       </section>
 

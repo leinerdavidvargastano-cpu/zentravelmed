@@ -9,13 +9,15 @@ import PaqueteCard from "@/components/paquetes/PaqueteCard";
 import NoEncuentras from "@/components/ui/NoEncuentras";
 import { metadatosPagina } from "@/lib/seo";
 import { fotoFantasiaEuropa } from "@/data/galerias";
+import { palabrasClave } from "@/data/palabras-clave";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 
 export const metadata = metadatosPagina({
-  titulo: "Paquetes turísticos a España, Alemania y Francia",
+  titulo: "Paquetes turísticos a Europa desde Medellín",
   descripcion:
-    "Paquetes turísticos a Europa desde Medellín: España, Alemania y Francia con hotel, desayuno, traslados, city tour y asesoría personalizada.",
+    "Paquetes turísticos a Europa desde Medellín: Fantasía en Europa de 17 días por España, Francia, Italia y Suiza, y planes a España, Alemania y Francia con hotel, traslados y asesoría.",
   ruta: "/paquetes/",
+  palabrasClave: palabrasClave.paquetes,
 });
 
 export default function PaquetesPage() {

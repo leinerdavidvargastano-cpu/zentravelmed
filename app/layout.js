@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import DatosEmpresa from "@/components/layout/DatosEmpresa";
 import { empresa, seo } from "@/config/site";
+import { palabrasClave } from "@/data/palabras-clave";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,7 +25,7 @@ export const metadata = {
   // En las demás páginas el título queda como "Destinos | Zen Travel Medellín"
   title: { default: seo.titulo, template: `%s | ${empresa.nombre}` },
   description: seo.descripcion,
-  keywords: seo.palabrasClave,
+  keywords: palabrasClave.inicio,
   applicationName: empresa.nombre,
   authors: [{ name: empresa.nombre, url: empresa.url }],
   alternates: { canonical: "/" },

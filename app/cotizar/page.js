@@ -6,12 +6,14 @@ import { Suspense } from "react";
 import { ClipboardList, Mail, Plane } from "lucide-react";
 import CotizacionDesdeURL from "@/components/forms/CotizacionDesdeURL";
 import { metadatosPagina } from "@/lib/seo";
+import { palabrasClave } from "@/data/palabras-clave";
 
 export const metadata = metadatosPagina({
-  titulo: "Cotiza tu viaje gratis",
+  titulo: "Cotiza tu viaje gratis y a tu medida",
   descripcion:
     "Cuéntanos a dónde quieres ir, cuándo y con quién, y te enviamos una propuesta de viaje a tu medida. Cotización gratis con Zen Travel Medellín.",
   ruta: "/cotizar/",
+  palabrasClave: palabrasClave.cotizar,
 });
 
 const pasos = [
@@ -24,9 +26,12 @@ export default function CotizarPage() {
   return (
     <main className="flex-1">
       <section className="fondo-viaje w-full px-4 pb-32 pt-14 md:px-10">
-        <h1 className="text-5xl font-bold text-rosa md:text-6xl">Cotiza tu viaje</h1>
+        <h1 className="text-5xl font-bold text-rosa md:text-6xl">
+          Cotiza tu viaje <span className="block text-3xl text-white md:text-4xl">gratis y a tu medida</span>
+        </h1>
         <p className="mt-3 max-w-2xl text-lg text-white/80">
-          Cuéntanos qué tienes en mente. Es gratis y sin compromiso.
+          Cuéntanos qué tienes en mente: un plan en Colombia, un paquete internacional o un crucero.
+          Es gratis y sin compromiso.
         </p>
       </section>
 

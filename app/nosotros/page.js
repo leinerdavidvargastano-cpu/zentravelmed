@@ -24,12 +24,14 @@ import RedesSociales from "@/components/ui/RedesSociales";
 import PromesaHumana from "@/components/home/PromesaHumana";
 import { metadatosPagina } from "@/lib/seo";
 import { fotoMundoDeExperiencias } from "@/data/galerias";
+import { palabrasClave } from "@/data/palabras-clave";
 
 export const metadata = metadatosPagina({
   titulo: "Nosotros: tu agencia de viajes en Medellín",
   descripcion:
     "Conoce a Zen Travel Medellín y a Dayana Ahumada, tu asesora de viajes. Viajes a tu medida por Colombia y el mundo, expertos certificados en cruceros Royal Caribbean.",
   ruta: "/nosotros/",
+  palabrasClave: palabrasClave.nosotros,
 });
 
 // Cómo trabajamos
@@ -90,6 +92,7 @@ export default function NosotrosPage() {
         <p className="text-sm font-semibold uppercase tracking-widest text-rosa/80">Nosotros</p>
         <h1 className="mt-2 max-w-3xl text-5xl font-bold text-rosa md:text-6xl">
           Somos {empresa.nombre}
+          <span className="block text-3xl text-white md:text-4xl">Agencia de viajes certificada en Medellín</span>
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-white/80">
           Una agencia de viajes de Medellín que convierte tus ideas en experiencias. Nuestro lema lo

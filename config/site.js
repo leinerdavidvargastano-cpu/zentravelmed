@@ -43,19 +43,11 @@ export const empresa = {
 
 // Texto que aparece en Google y al compartir la página
 export const seo = {
-  titulo: "Zen Travel Medellín | Agencia de viajes en Medellín",
+  // La frase que la gente busca va primero (Google corta los títulos largos)
+  titulo: "Agencia de viajes en Medellín | Zen Travel Medellín",
   descripcion:
     "Agencia de viajes en Medellín con atención 100% humana: te atiende una persona real, nunca un robot. Planes a Cartagena, San Andrés, el Caribe, Europa y cruceros Royal Caribbean. ¡Cotiza gratis!",
-  palabrasClave: [
-    "agencia de viajes Medellín",
-    "agencia de viajes en Medellín",
-    "paquetes turísticos Colombia",
-    "planes a Cartagena",
-    "planes a San Andrés",
-    "viajes a Europa desde Medellín",
-    "cruceros Royal Caribbean Colombia",
-    "Zen Travel Medellín",
-  ],
+  // Las palabras clave de cada página están en data/palabras-clave.js
   imagen: "/og-zentravel.jpg", // 1200×630, la que se ve al compartir en WhatsApp/Facebook
 };
 

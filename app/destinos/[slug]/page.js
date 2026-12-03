@@ -16,6 +16,7 @@ import Destacados from "@/components/destinos/Destacados";
 import GuiaDestino from "@/components/destinos/GuiaDestino";
 import { destacados } from "@/data/destacados";
 import { galeriasDestinos } from "@/data/galerias";
+import { palabrasDestino } from "@/data/palabras-clave";
 import Galeria from "@/components/ui/Galeria";
 
 // Crea todas las páginas de destinos de una vez al compilar (build).
@@ -35,10 +36,11 @@ export async function generateMetadata({ params }) {
   if (!destino) return { title: "Destino no encontrado" };
   return metadatosPagina({
     titulo: `Viajes a ${destino.nombre}: planes y paquetes`,
-    descripcion: `${destino.descripcion}${imperdibles(destino)} Arma tu viaje a ${destino.nombre} con atención 100% humana. Cotiza gratis con Zen Travel Medellín.`,
+    descripcion: `${destino.descripcion}${imperdibles(destino)} Planes y paquetes a ${destino.nombre} desde Medellín con atención 100% humana. Cotiza gratis con Zen Travel Medellín.`,
     ruta: `/destinos/${destino.slug}/`,
     imagen: fotoDestino(destino),
     altImagen: textoFoto(destino),
+    palabrasClave: palabrasDestino(destino),
   });
 }
 
