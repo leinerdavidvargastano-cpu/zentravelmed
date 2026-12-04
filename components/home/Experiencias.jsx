@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 const tarjetas = [
   {
     titulo: "Playas y relax",
-    texto: "Mar, arena y descanso en el Caribe colombiano y el mundo.",
+    texto: "República Dominicana, Aruba, Curazao, San Andrés y todo el Caribe.",
     foto: "/multimedia/fotos/playas.avif",
     enlace: "/destinos?tipo=playa",
   },
@@ -20,7 +20,7 @@ const tarjetas = [
   },
   {
     titulo: "Destinos internacionales",
-    texto: "México, el Caribe, Estados Unidos, Europa y mucho más.",
+    texto: "Punta Cana, circuitos por Europa, Estados Unidos, México y más.",
     foto: "/multimedia/fotos/internacional.avif",
     enlace: "/destinos?region=internacional",
   },

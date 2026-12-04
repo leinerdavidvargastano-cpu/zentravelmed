@@ -25,13 +25,14 @@ export default function PaquetesPage() {
     <main className="flex-1">
       <section className="fondo-viaje w-full px-4 py-14 md:px-10">
         <p className="inline-block rounded-full bg-amarillo px-3 py-1 text-sm font-semibold text-negro">
-          Internacionales
+          Circuitos por Europa
         </p>
         <h1 className="mt-4 text-5xl font-bold text-rosa md:text-6xl">
           Paquetes turísticos <span className="block text-3xl text-white md:text-4xl">a Europa desde Medellín</span>
         </h1>
         <p className="mt-3 max-w-2xl text-lg text-white/80">
-          Viajes listos para disfrutar. Elige tu paquete y te armamos la cotización con tus fechas.
+          Circuitos que recorren varios países en un solo viaje, con salidas garantizadas, y
+          paquetes para conocer un país a fondo. Elige el tuyo y te armamos la cotización con tus fechas.
         </p>
       </section>
 

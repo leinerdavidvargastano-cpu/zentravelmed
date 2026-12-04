@@ -20,6 +20,9 @@ export const palabrasClave = {
     "paquetes turísticos desde Medellín",
     "planes turísticos Colombia",
     "viajes todo incluido desde Medellín",
+    "viajes a República Dominicana desde Medellín",
+    "islas del Caribe",
+    "circuitos por Europa desde Medellín",
     "cruceros Royal Caribbean Colombia",
     "agencia de viajes con atención personalizada",
     "Zen Travel Medellín",
@@ -35,6 +38,7 @@ export const palabrasClave = {
   paquetes: [
     "paquetes turísticos a Europa desde Medellín",
     "viajes a Europa desde Colombia",
+    "circuitos por Europa desde Medellín",
     "Fantasía en Europa 17 días",
     "paquete turístico España Francia Italia",
     "tour por Europa con audiencia papal",
@@ -79,6 +83,8 @@ const extraDestinos = {
   ],
   "punta-cana": [
     "Punta Cana todo incluido",
+    "viajes a República Dominicana",
+    "República Dominicana todo incluido",
     "Bahia Principe Grand Turquesa",
     "hoteles en Punta Cana",
     "vacaciones en familia Punta Cana",

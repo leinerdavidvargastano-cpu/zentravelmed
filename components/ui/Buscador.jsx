@@ -24,6 +24,7 @@ const regiones = [
 
 // Atajos de un clic debajo del buscador
 const populares = [
+  { texto: "República Dominicana", enlace: "/destinos/punta-cana" },
   { texto: "Cartagena", enlace: "/destinos?q=cartagena" },
   { texto: "San Andrés", enlace: "/destinos?q=san+andres" },
   { texto: "Cruceros", enlace: "/destinos?tipo=cruceros" },

@@ -68,7 +68,7 @@ export const destinos = [
 
   // ---------- INTERNACIONALES ----------
   { slug: "cancun", nombre: "Cancún y Riviera Maya", region: "internacional", zona: "Caribe", tipos: ["playa", "cultura"], descripcion: "Playas turquesa, cenotes y ruinas mayas en México.", coordenadas: [21.161, -86.851] },
-  { slug: "punta-cana", nombre: "Punta Cana", region: "internacional", zona: "Caribe", tipos: ["playa"], descripcion: "Resorts todo incluido en República Dominicana.", coordenadas: [18.582, -68.405] },
+  { slug: "punta-cana", nombre: "Punta Cana", region: "internacional", zona: "Caribe", tipos: ["playa"], descripcion: "Resorts todo incluido y playas de arena blanca en República Dominicana.", coordenadas: [18.582, -68.405] },
   { slug: "aruba", nombre: "Aruba", region: "internacional", zona: "Caribe", tipos: ["playa"], descripcion: "Isla feliz de playas blancas y buen clima todo el año.", coordenadas: [12.52, -69.97] },
   { slug: "curazao", nombre: "Curazao", region: "internacional", zona: "Caribe", tipos: ["playa", "cultura"], descripcion: "Casas de colores en Willemstad y playas escondidas.", coordenadas: [12.17, -68.99] },
   { slug: "cruceros-caribe", nombre: "Cruceros por el Caribe", region: "internacional", zona: "Caribe", tipos: ["cruceros"], descripcion: "Varias islas en un solo viaje, con todo a bordo.", coordenadas: null },
