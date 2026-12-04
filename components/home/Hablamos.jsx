@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ClipboardList, Mail, MessageCircle, Phone } from "lucide-react";
 import { empresa } from "@/config/site";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { miniatura } from "@/lib/destinos";
 
 export default function Hablamos() {
   return (
@@ -16,7 +17,7 @@ export default function Hablamos() {
             recorta lo que sobra. Así queda fuera la marca de agua de abajo. */}
         <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl shadow-xl lg:justify-self-center">
           <Image
-            src="/multimedia/fotos/asesora.webp"
+            src={miniatura("/multimedia/fotos/asesora.webp")}
             alt="Asesoría de viajes personalizada en Zen Travel Medellín, agencia de viajes en Medellín"
             fill
             sizes="(min-width: 1024px) 28rem, 100vw"

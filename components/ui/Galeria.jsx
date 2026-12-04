@@ -1,11 +1,13 @@
 // Galería de fotos en cuadrícula. Cada foto es un <figure> con su texto
 // alternativo (alt) y un pie de foto (<figcaption>): las dos cosas ayudan a
 // que Google entienda la imagen y la muestre en Google Imágenes.
-// Al hacer clic, la foto se abre en grande en otra pestaña.
+// En la cuadrícula se ve la miniatura (carga rápido); al hacer clic, la
+// foto grande se abre en otra pestaña.
 //
 // Uso: <Galeria fotos={fotosPuntaCana} aspecto="aspect-square" />
 
 import Image from "next/image";
+import { miniatura } from "@/lib/destinos";
 
 export default function Galeria({
   fotos,
@@ -24,7 +26,7 @@ export default function Galeria({
             className={`esqueleto relative block ${aspecto} overflow-hidden rounded-3xl shadow-lg`}
           >
             <Image
-              src={f.foto}
+              src={miniatura(f.foto)}
               alt={f.alt}
               width={f.ancho}
               height={f.alto}

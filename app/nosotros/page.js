@@ -205,7 +205,7 @@ export default function NosotrosPage() {
         <div className="grid items-center gap-12 lg:grid-cols-[320px_1fr]">
           <div className="relative mx-auto aspect-square w-64 lg:w-80">
             <Image
-              src="/logo.webp"
+              src="/logo-mediano.webp"
               alt={`Logo de ${empresa.nombre}`}
               fill
               sizes="320px"

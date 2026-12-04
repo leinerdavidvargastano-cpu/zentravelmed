@@ -49,7 +49,7 @@ export default function Navbar() {
         {/* Logo + nombre. El logo gira un poco al pasar el mouse */}
         <Link href="/" className="group flex items-center gap-3" onClick={() => setAbierto(false)}>
           <Image
-            src="/logo.webp"
+            src="/logo-pequeno.webp"
             alt="Logo Zen Travel Medellín"
             width={60}
             height={60}

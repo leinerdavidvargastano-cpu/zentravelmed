@@ -2,16 +2,33 @@
 // Video vertical dentro de un marco con forma de celular.
 // Se reproduce solo, sin sonido y en bucle (los navegadores solo permiten
 // reproducir solo un video si está silenciado). Un botón activa el sonido.
+// Para no hacer lenta la página, el video NO se descarga al abrirla: arranca
+// cuando la persona baja hasta él y se pausa cuando sale de la pantalla.
 // Con reproducirSolo={false} no arranca solo: muestra la portada y los
 // controles normales (play, sonido, pantalla completa) y no descarga el
 // video hasta que la persona le da play.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
 export default function VideoCelular({ src, poster, titulo, reproducirSolo = true }) {
   const videoRef = useRef(null);
   const [silenciado, setSilenciado] = useState(true);
+
+  // Reproducir solo mientras el video se ve en pantalla
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!reproducirSolo || !video) return;
+    const observador = new IntersectionObserver(
+      ([entrada]) => {
+        if (entrada.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { rootMargin: "200px" } // empieza a cargar un poco antes de que aparezca
+    );
+    observador.observe(video);
+    return () => observador.disconnect();
+  }, [reproducirSolo]);
 
   function cambiarSonido() {
     const video = videoRef.current;
@@ -33,11 +50,10 @@ export default function VideoCelular({ src, poster, titulo, reproducirSolo = tru
             src={src}
             poster={poster}
             title={titulo}
-            autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             className="aspect-[9/16] w-full rounded-[1.8rem] object-cover"
           />
 

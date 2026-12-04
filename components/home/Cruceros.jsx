@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Check, MessageCircle, ShipWheel } from "lucide-react";
 import VideoCelular from "@/components/ui/VideoCelular";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { miniatura } from "@/lib/destinos";
 
 const ventajas = [
   "Asesoría para elegir el barco y la ruta",
@@ -53,7 +54,7 @@ export default function Cruceros() {
             className="mt-8 flex max-w-md items-center gap-4 rounded-2xl border border-white/20 bg-white/5 p-3 backdrop-blur transition hover:border-rosa"
           >
             <Image
-              src="/multimedia/fotos/certificacion_zen_travel_med.webp"
+              src={miniatura("/multimedia/fotos/certificacion_zen_travel_med.webp")}
               alt="Certificado Royal Caribbean: Experto en grupos"
               width={120}
               height={85}
@@ -90,7 +91,7 @@ export default function Cruceros() {
         {/* Columna del video */}
         <VideoCelular
           src="/multimedia/videos/CRUCEROS-ZENTRAVELMED.mp4"
-          poster="/multimedia/fotos/crucero_1.avif"
+          poster={miniatura("/multimedia/fotos/crucero_1.avif")}
           titulo="Video de cruceros Zen Travel Medellín"
         />
       </div>

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ArrowRight, Route } from "lucide-react";
 import DestinoCard from "@/components/destinos/DestinoCard";
 import { fotoFantasiaEuropa } from "@/data/galerias";
-import { obtenerDestino } from "@/lib/destinos";
+import { miniatura, obtenerDestino } from "@/lib/destinos";
 
 const paises = ["espana", "francia", "italia", "alemania"].map(obtenerDestino).filter(Boolean);
 
@@ -36,7 +36,7 @@ export default function CircuitosEuropa() {
           className="mx-auto block w-72 overflow-hidden rounded-3xl shadow-2xl shadow-black/50 transition hover:scale-[1.02] md:w-80"
         >
           <Image
-            src={fotoFantasiaEuropa.foto}
+            src={miniatura(fotoFantasiaEuropa.foto)}
             alt={fotoFantasiaEuropa.alt}
             width={fotoFantasiaEuropa.ancho}
             height={fotoFantasiaEuropa.alto}

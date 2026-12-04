@@ -33,7 +33,7 @@ export default function Footer() {
         <div>
           <div className="flex items-center gap-3">
             <Image
-              src="/logo.webp"
+              src="/logo-pequeno.webp"
               alt="Logo de Zen Travel Medellín, agencia de viajes"
               width={56}
               height={56}

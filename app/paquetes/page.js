@@ -11,6 +11,7 @@ import { metadatosPagina } from "@/lib/seo";
 import { fotoFantasiaEuropa } from "@/data/galerias";
 import { palabrasClave } from "@/data/palabras-clave";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { miniatura } from "@/lib/destinos";
 
 export const metadata = metadatosPagina({
   titulo: "Paquetes turísticos a Europa desde Medellín",
@@ -97,7 +98,7 @@ export default function PaquetesPage() {
             className="mx-auto block w-72 overflow-hidden rounded-3xl shadow-2xl shadow-black/50 md:w-80"
           >
             <Image
-              src={fotoFantasiaEuropa.foto}
+              src={miniatura(fotoFantasiaEuropa.foto)}
               alt={fotoFantasiaEuropa.alt}
               width={fotoFantasiaEuropa.ancho}
               height={fotoFantasiaEuropa.alto}

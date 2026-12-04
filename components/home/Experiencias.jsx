@@ -4,6 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { miniatura } from "@/lib/destinos";
 
 const tarjetas = [
   {
@@ -56,7 +57,7 @@ export default function Experiencias() {
           >
             {/* Foto de fondo: crece un poco al pasar el mouse */}
             <Image
-              src={t.foto}
+              src={miniatura(t.foto)}
               alt={`${t.titulo}: ${t.texto}`}
               fill
               sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"

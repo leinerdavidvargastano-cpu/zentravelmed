@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Check, Flame, MessageCircle } from "lucide-react";
 import { fotosPuntaCana } from "@/data/galerias";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { miniatura } from "@/lib/destinos";
 
 const ventajas = [
   "Hoteles todo incluido frente al mar",
@@ -70,7 +71,7 @@ export default function RepublicaDominicana() {
 
         {/* Fotos: una grande arriba y dos abajo. Cada una lleva a Punta Cana */}
         <Link href="/destinos/punta-cana" className="grid grid-cols-2 gap-4" aria-label="Ver fotos y planes de Punta Cana">
-          <Foto foto={grande} className="col-span-2 aspect-[16/9]" prioridad />
+          <Foto foto={grande} className="col-span-2 aspect-[16/9]" />
           {pequenas.map((f) => (
             <Foto key={f.foto} foto={f} className="aspect-square" />
           ))}
@@ -80,14 +81,14 @@ export default function RepublicaDominicana() {
   );
 }
 
-function Foto({ foto, className, prioridad = false }) {
+function Foto({ foto, className }) {
   return (
     <div className={`esqueleto group relative overflow-hidden rounded-3xl shadow-lg ${className}`}>
       <Image
-        src={foto.foto}
+        src={miniatura(foto.foto)}
         alt={foto.alt}
         fill
-        loading={prioridad ? "eager" : "lazy"}
+        loading="lazy"
         sizes="(min-width: 1024px) 45vw, 100vw"
         className="object-cover transition duration-500 group-hover:scale-105"
       />
