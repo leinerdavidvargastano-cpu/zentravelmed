@@ -24,6 +24,7 @@ export default function sitemap() {
     { ruta: "/nosotros/", prioridad: 0.7, frecuencia: "monthly", fotos: ["/multimedia/fotos/certificacion_zen_travel_med.webp", fotoMundoDeExperiencias.foto] },
     { ruta: "/contacto/", prioridad: 0.7, frecuencia: "monthly" },
     { ruta: "/mapa/", prioridad: 0.5, frecuencia: "monthly" },
+    { ruta: "/tratamiento-de-datos/", prioridad: 0.2, frecuencia: "yearly" },
   ];
 
   return [

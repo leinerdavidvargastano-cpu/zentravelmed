@@ -175,3 +175,21 @@ body {
   background: #ffffff;
   color: var(--color-negro);
 }
+
+/* Textos legales (/tratamiento-de-datos): Tailwind quita las viñetas de las
+   listas y el estilo de los enlaces; aquí se los devolvemos. */
+.politica ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.politica li + li {
+  margin-top: 0.35rem;
+}
+.politica li::marker {
+  color: var(--color-verde);
+}
+.politica a {
+  font-weight: 600;
+  color: var(--color-verde);
+  text-decoration: underline;
+}

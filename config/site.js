@@ -23,6 +23,15 @@ export const empresa = {
     cargo: "Fundadora y asesora de viajes",
     foto: "",
   },
+  // Datos legales (página /tratamiento-de-datos y pie de página).
+  // Los pide la ley a las agencias de viajes en Colombia. PENDIENTE: que la
+  // agencia los confirme. Lo que esté vacío ("") no se muestra.
+  legal: {
+    titular: "", // razón social o nombre de la persona dueña, ej. "Dayana Ahumada"
+    documento: "", // NIT o cédula, ej. "NIT 901.234.567-8"
+    direccion: "", // dirección física de la oficina en Medellín
+    rnt: "", // número del Registro Nacional de Turismo, ej. "123456"
+  },
   redes: {
     instagram: "https://www.instagram.com/zentravelmedellin/",
     facebook: "https://www.facebook.com/profile.php?id=61568662644816",

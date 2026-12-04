@@ -115,6 +115,13 @@ export default function Footer() {
         <p>
           © {anio} {empresa.nombre} · Agencia de viajes en Medellín, Colombia. Todos los derechos reservados.
         </p>
+        {/* Enlaces legales y RNT (el RNT sale solo cuando esté en config/site.js) */}
+        <p className="mt-2 text-xs">
+          <Link href="/tratamiento-de-datos" className="underline hover:text-amarillo">
+            Política de tratamiento de datos
+          </Link>
+          {empresa.legal.rnt && <> · RNT {empresa.legal.rnt}</>}
+        </p>
         {/* Crédito de quien desarrolló la página */}
         <p className="mt-2 text-xs text-white/50">
           Página desarrollada por <span className="font-semibold text-white/70">TanoSoft</span> ·{" "}
