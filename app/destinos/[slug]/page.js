@@ -18,6 +18,8 @@ import { destacados } from "@/data/destacados";
 import { galeriasDestinos } from "@/data/galerias";
 import { palabrasDestino } from "@/data/palabras-clave";
 import Galeria from "@/components/ui/Galeria";
+import PreguntasFrecuentes from "@/components/ui/PreguntasFrecuentes";
+import { preguntasDestinos, requisitosRevisados } from "@/data/preguntas";
 
 // Crea todas las páginas de destinos de una vez al compilar (build).
 // Así cada página ya está lista y abre al instante.
@@ -70,6 +72,7 @@ export default async function DestinoPage({ params }) {
   const esColombia = destino.region === "colombia";
   const mensaje = `Hola, quiero cotizar un viaje a ${destino.nombre}.`;
   const galeria = galeriasDestinos[destino.slug];
+  const preguntas = preguntasDestinos[destino.slug];
 
   return (
     <main className="flex-1">
@@ -222,6 +225,20 @@ export default async function DestinoPage({ params }) {
           </a>
         </aside>
       </section>
+
+      {/* ---------- Preguntas frecuentes del destino (data/preguntas.js) ---------- */}
+      {preguntas && (
+        <section className="w-full bg-rosa/30 px-4 py-14 md:px-10">
+          <PreguntasFrecuentes
+            preguntas={preguntas}
+            titulo={`Preguntas frecuentes sobre viajar a ${destino.nombre}`}
+            className="mx-auto max-w-4xl"
+          />
+          <p className="mx-auto mt-4 max-w-4xl text-sm text-gray-500">
+            Requisitos revisados en {requisitosRevisados}. Pueden cambiar: te confirmamos los vigentes al cotizar tu viaje.
+          </p>
+        </section>
+      )}
 
       {/* ---------- Destinos parecidos ---------- */}
       {parecidos.length > 0 && (
