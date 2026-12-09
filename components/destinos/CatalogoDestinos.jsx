@@ -36,7 +36,7 @@ function Grupo({ titulo, lista, mostrar, enlaceMas }) {
       <h2 className="text-3xl font-bold text-verde">
         {titulo} <span className="text-lg font-medium text-gray-500">· {lista.length} destinos</span>
       </h2>
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+      <div data-revelar="cascada" className="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {visibles.map((destino) => (
           <DestinoCard key={destino.slug} destino={destino} />
         ))}
@@ -164,7 +164,7 @@ export function Catalogo({ q = "", tipo = "", region = "", verColombia = POR_PAG
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-7 py-4 text-lg font-bold text-white transition hover:scale-105"
+              className="boton mt-7 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-7 py-4 text-lg font-bold text-white"
             >
               <MessageCircle size={22} />
               Hablar con un asesor

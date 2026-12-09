@@ -21,7 +21,7 @@ export default function MuestraDestinos({ etiqueta, titulo, texto, slugs, enlace
       <h2 className="mt-2 text-4xl font-bold text-verde md:text-5xl">{titulo}</h2>
       <p className="mt-3 max-w-3xl text-lg text-gray-600">{texto}</p>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <div data-revelar="cascada" className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {lista.map((d) => (
           <DestinoCard key={d.slug} destino={d} />
         ))}
@@ -29,7 +29,7 @@ export default function MuestraDestinos({ etiqueta, titulo, texto, slugs, enlace
 
       <Link
         href={enlace}
-        className="mt-10 inline-flex items-center gap-2 rounded-xl bg-amarillo px-6 py-3 font-semibold text-negro hover:brightness-110"
+        className="boton mt-10 inline-flex items-center gap-2 rounded-xl bg-amarillo px-6 py-3 font-semibold text-negro"
       >
         {textoEnlace}
         <ArrowRight size={18} />

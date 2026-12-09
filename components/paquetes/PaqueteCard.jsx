@@ -72,16 +72,16 @@ export default function PaqueteCard({ paquete }) {
         <div className="mt-5 grid grid-cols-2 gap-3">
           <Link
             href={`/cotizar?destino=${paquete.destino}&paquete=${paquete.slug}`}
-            className="flex items-center justify-center gap-2 rounded-xl bg-amarillo px-4 py-3 font-bold text-negro transition hover:scale-105"
+            className="boton flex items-center justify-center gap-2 rounded-xl bg-amarillo px-4 py-3 font-bold text-negro"
           >
-            <Plane size={16} />
+            <Plane size={16} className="avion-despega" />
             Cotizar
           </Link>
           <a
             href={enlaceWhatsApp(`Hola, me interesa el paquete ${paquete.nombre}.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xl border border-rosa px-4 py-3 font-semibold text-rosa transition hover:bg-rosa hover:text-verde"
+            className="boton boton-contorno [--relleno:var(--color-rosa)] flex items-center justify-center gap-2 rounded-xl border border-rosa px-4 py-3 font-semibold text-rosa hover:text-verde"
           >
             <MessageCircle size={16} />
             WhatsApp

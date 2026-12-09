@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
+import Interacciones from "@/components/layout/Interacciones";
 import DatosEmpresa from "@/components/layout/DatosEmpresa";
 import { empresa, seo } from "@/config/site";
 import { palabrasClave } from "@/data/palabras-clave";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }) {
         {children}
         <Footer />
         <WhatsAppFloat />
+        <Interacciones />
       </body>
     </html>
   );

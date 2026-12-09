@@ -16,7 +16,7 @@ export default function NoEncuentras({
         href={enlaceWhatsApp(mensaje)}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-2 inline-flex items-center gap-2 rounded-full bg-amarillo px-6 py-3 font-bold text-negro transition hover:scale-105"
+        className="boton mt-2 inline-flex items-center gap-2 rounded-full bg-amarillo px-6 py-3 font-bold text-negro"
       >
         <MessageCircle size={18} />
         Escríbenos por WhatsApp

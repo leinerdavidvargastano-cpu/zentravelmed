@@ -53,7 +53,7 @@ export default function RepublicaDominicana() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/destinos/punta-cana"
-              className="rounded-xl bg-verde px-6 py-3 font-semibold text-rosa hover:bg-amarillo hover:text-negro"
+              className="boton rounded-xl bg-verde px-6 py-3 font-semibold text-rosa hover:bg-amarillo hover:text-negro"
             >
               Ver planes a Punta Cana
             </Link>
@@ -61,7 +61,7 @@ export default function RepublicaDominicana() {
               href={enlaceWhatsApp("Hola, quiero cotizar un viaje a República Dominicana (Punta Cana).")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-verde px-6 py-3 font-semibold text-verde hover:bg-verde hover:text-rosa"
+              className="boton boton-contorno [--relleno:var(--color-verde)] inline-flex items-center gap-2 rounded-xl border-2 border-verde px-6 py-3 font-semibold text-verde hover:text-rosa"
             >
               <MessageCircle size={18} />
               Cotizar por WhatsApp
@@ -70,7 +70,7 @@ export default function RepublicaDominicana() {
         </div>
 
         {/* Fotos: una grande arriba y dos abajo. Cada una lleva a Punta Cana */}
-        <Link href="/destinos/punta-cana" className="grid grid-cols-2 gap-4" aria-label="Ver fotos y planes de Punta Cana">
+        <Link href="/destinos/punta-cana" data-revelar="cascada" className="grid grid-cols-2 gap-4" aria-label="Ver fotos y planes de Punta Cana">
           <Foto foto={grande} className="col-span-2 aspect-[16/9]" />
           {pequenas.map((f) => (
             <Foto key={f.foto} foto={f} className="aspect-square" />

@@ -171,7 +171,7 @@ export default function NosotrosPage() {
               href={enlaceWhatsApp(`Hola ${primerNombre}, quiero información para un viaje.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white transition hover:brightness-110"
+              className="boton mt-7 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white"
             >
               <MessageCircle size={20} />
               Hablar con {primerNombre}
@@ -304,14 +304,14 @@ export default function NosotrosPage() {
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <Link
             href="/cotizar"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-amarillo px-6 py-4 text-lg font-bold text-negro transition hover:scale-[1.02]"
+            className="boton inline-flex items-center justify-center gap-2 rounded-xl bg-amarillo px-6 py-4 text-lg font-bold text-negro"
           >
             <ClipboardList size={20} />
             Cotizar mi viaje
           </Link>
           <Link
             href="/destinos"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-rosa px-6 py-4 text-lg font-semibold text-rosa transition hover:bg-rosa hover:text-verde"
+            className="boton boton-contorno [--relleno:var(--color-rosa)] inline-flex items-center justify-center gap-2 rounded-xl border-2 border-rosa px-6 py-4 text-lg font-semibold text-rosa hover:text-verde"
           >
             <Compass size={20} />
             Ver destinos

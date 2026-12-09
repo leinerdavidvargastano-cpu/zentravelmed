@@ -29,7 +29,7 @@ export default function BotonCargarMas({ href, restantes }) {
     <Link
       href={href}
       scroll={false}
-      className="flex items-center gap-2 rounded-full border-2 border-verde px-6 py-3 font-semibold text-verde transition hover:bg-verde hover:text-rosa"
+      className="boton boton-contorno [--relleno:var(--color-verde)] flex items-center gap-2 rounded-full border-2 border-verde px-6 py-3 font-semibold text-verde hover:text-rosa"
     >
       <Contenido restantes={restantes} />
     </Link>

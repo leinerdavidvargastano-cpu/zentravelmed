@@ -23,17 +23,17 @@ export default function NoEncontrada() {
           encontrar tu próximo viaje.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href="/" className="inline-flex items-center justify-center gap-2 rounded-xl bg-amarillo px-6 py-3 font-bold text-negro">
+          <Link href="/" className="boton inline-flex items-center justify-center gap-2 rounded-xl bg-amarillo px-6 py-3 font-bold text-negro">
             <Home size={18} /> Ir al inicio
           </Link>
-          <Link href="/destinos" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-rosa px-6 py-3 font-bold text-rosa">
+          <Link href="/destinos" className="boton boton-contorno [--relleno:var(--color-rosa)] inline-flex items-center justify-center gap-2 rounded-xl border-2 border-rosa px-6 py-3 font-bold text-rosa hover:text-verde">
             <Compass size={18} /> Ver destinos
           </Link>
           <a
             href={enlaceWhatsApp("Hola, no encontré una página en zentravelmed.com. ¿Me ayudan?")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white"
+            className="boton inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white"
           >
             <MessageCircle size={18} /> Hablar con un asesor
           </a>

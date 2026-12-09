@@ -34,7 +34,7 @@ export default function GaleriaCruceros() {
 
       <Link
         href="/destinos/cruceros-caribe"
-        className="mt-10 inline-flex items-center gap-2 rounded-xl bg-amarillo px-6 py-3 font-semibold text-negro hover:brightness-110"
+        className="boton mt-10 inline-flex items-center gap-2 rounded-xl bg-amarillo px-6 py-3 font-semibold text-negro"
       >
         Ver más fotos de cruceros
         <ArrowRight size={18} />

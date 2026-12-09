@@ -84,9 +84,9 @@ export default function Navbar() {
         {/* Botón Cotizar en computador */}
         <Link
           href="/cotizar"
-          className="hidden items-center gap-2 rounded-full bg-amarillo px-6 py-3 font-bold text-negro shadow-lg transition duration-200 hover:scale-105 hover:shadow-amarillo/40 lg:flex"
+          className="boton hidden items-center gap-2 rounded-full bg-amarillo px-6 py-3 font-bold text-negro shadow-lg lg:flex"
         >
-          <Plane size={18} />
+          <Plane size={18} className="avion-despega" />
           Cotizar
         </Link>
 
@@ -133,9 +133,9 @@ export default function Navbar() {
               <Link
                 href="/cotizar"
                 onClick={() => setAbierto(false)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-amarillo px-4 py-3 text-lg font-bold text-negro"
+                className="boton flex items-center justify-center gap-2 rounded-xl bg-amarillo px-4 py-3 text-lg font-bold text-negro"
               >
-                <Plane size={20} />
+                <Plane size={20} className="avion-despega" />
                 Cotizar viaje
               </Link>
             </li>

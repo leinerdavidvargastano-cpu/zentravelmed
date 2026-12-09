@@ -38,7 +38,7 @@ export default function PaquetesPage() {
       </section>
 
       <section className="w-full bg-gray-50 px-4 py-14 md:px-10">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-revelar="cascada" className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {paquetes.map((p) => (
             <PaqueteCard key={p.slug} paquete={p} />
           ))}
@@ -75,7 +75,7 @@ export default function PaquetesPage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/cotizar?destino=francia"
-                className="rounded-xl bg-amarillo px-6 py-3 font-semibold text-negro hover:brightness-110"
+                className="boton rounded-xl bg-amarillo px-6 py-3 font-semibold text-negro"
               >
                 Cotizar Fantasía en Europa
               </Link>
@@ -83,7 +83,7 @@ export default function PaquetesPage() {
                 href={enlaceWhatsApp("Hola, quiero información del plan Fantasía en Europa de 17 días.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-rosa px-6 py-3 font-semibold text-rosa hover:bg-rosa hover:text-verde"
+                className="boton boton-contorno [--relleno:var(--color-rosa)] inline-flex items-center gap-2 rounded-xl border border-rosa px-6 py-3 font-semibold text-rosa hover:text-verde"
               >
                 <MessageCircle size={18} />
                 Preguntar por WhatsApp

@@ -72,7 +72,7 @@ export default function Cruceros() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/cotizar?tipo=cruceros"
-              className="rounded-xl bg-amarillo px-6 py-3 font-semibold text-negro hover:brightness-110"
+              className="boton rounded-xl bg-amarillo px-6 py-3 font-semibold text-negro"
             >
               Cotizar crucero
             </Link>
@@ -80,7 +80,7 @@ export default function Cruceros() {
               href={enlaceWhatsApp("Hola, quiero información sobre cruceros.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-rosa px-6 py-3 font-semibold text-rosa hover:bg-rosa hover:text-verde"
+              className="boton boton-contorno [--relleno:var(--color-rosa)] inline-flex items-center gap-2 rounded-xl border border-rosa px-6 py-3 font-semibold text-rosa hover:text-verde"
             >
               <MessageCircle size={18} />
               Preguntar por WhatsApp

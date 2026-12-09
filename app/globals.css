@@ -193,3 +193,180 @@ body {
   color: var(--color-verde);
   text-decoration: underline;
 }
+
+/*
+  ===== Botones animados =====
+  Clase className="boton": se usa en todos los botones de acción (Cotizar, WhatsApp, Ver más...).
+  - Al pasar el mouse: sube un poco, gana sombra y un brillo lo recorre
+    (como el sol reflejado en el agua).
+  - Al hacer clic: se aplasta un instante y sale una onda desde el dedo
+    (la onda la crea components/layout/Interacciones.jsx).
+  - El ícono del final (flecha) avanza un poco.
+  - Con el teclado (Tab) se ve un borde amarillo.
+*/
+@utility boton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease,
+    background-color 0.2s ease,
+    background-size 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+    color 0.25s ease,
+    filter 0.2s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+    transform: translateX(-120%);
+  }
+
+  & > svg {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-amarillo);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -10px rgb(10 72 52 / 0.55);
+    }
+    &:hover:not(:disabled)::after {
+      transform: translateX(120%);
+      transition: transform 0.75s ease;
+    }
+    &:hover:not(:disabled) > svg:last-child:not(:first-child) {
+      transform: translateX(4px);
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.95);
+    box-shadow: 0 4px 10px -6px rgb(10 72 52 / 0.5);
+    transition-duration: 0.08s;
+  }
+}
+
+/*
+  Botones de borde (sin relleno): el color entra deslizándose desde la izquierda,
+  como una ola. El color del relleno se elige con --relleno, por ejemplo:
+  className="boton boton-contorno [--relleno:var(--color-verde)] hover:text-rosa"
+*/
+@utility boton-contorno {
+  background-image: linear-gradient(var(--relleno, var(--color-verde)), var(--relleno, var(--color-verde)));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 100%;
+  }
+}
+
+/* Onda que sale desde donde se tocó el botón */
+.onda-clic {
+  position: absolute;
+  z-index: -1;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.55);
+  pointer-events: none;
+  animation: onda-clic 0.6s ease-out forwards;
+}
+
+@keyframes onda-clic {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(28); opacity: 0; }
+}
+
+/*
+  Avión que despega: el ícono del avión en los botones "Cotizar" sale volando
+  hacia arriba a la derecha y vuelve a entrar por abajo a la izquierda.
+  Uso: <Plane className="avion-despega" /> dentro de un botón con clase className="boton".
+*/
+@keyframes despegar {
+  0% { transform: translate(0, 0); opacity: 1; }
+  40% { transform: translate(18px, -18px); opacity: 0; }
+  41% { transform: translate(-18px, 18px); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@media (hover: hover) {
+  .boton:hover > .avion-despega {
+    animation: despegar 0.8s cubic-bezier(0.45, 0, 0.25, 1);
+  }
+}
+
+/*
+  ===== Tarjetas que aparecen en cascada =====
+  Un grupo con data-revelar="cascada" muestra sus tarjetas una tras otra
+  la primera vez que llega a la pantalla. La animación la hace
+  components/layout/Interacciones.jsx; aquí solo se esconden antes de aparecer.
+  Solo se esconden si el navegador tiene JavaScript y la persona no pidió
+  "menos movimiento"; si no, todo se ve normal desde el principio.
+  Uso: <div data-revelar="cascada" className="grid ..."> con las tarjetas adentro.
+*/
+@layer components {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-revelar="cascada"] > * {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+  ===== Preguntas frecuentes: la respuesta se abre deslizándose =====
+  Funciona en navegadores nuevos (Chrome, Edge); en los demás se abre de golpe como antes.
+*/
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    block-size 0.35s ease,
+    opacity 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* Si la persona pidió "menos movimiento" en su sistema, nada se mueve */
+@media (prefers-reduced-motion: reduce) {
+  .boton,
+  .boton::after,
+  .boton > svg,
+  details::details-content {
+    transition: none !important;
+  }
+  .boton:hover,
+  .boton:active {
+    transform: none !important;
+  }
+  .boton::after,
+  .onda-clic {
+    display: none;
+  }
+  .avion-despega {
+    animation: none !important;
+  }
+}

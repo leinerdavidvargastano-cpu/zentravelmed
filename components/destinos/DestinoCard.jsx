@@ -76,16 +76,16 @@ export default function DestinoCard({ destino }) {
         <div className="mt-5 grid grid-cols-2 gap-2">
           <Link
             href={detalle}
-            className="flex items-center justify-center gap-1 rounded-xl border-2 border-verde px-3 py-2.5 text-sm font-semibold text-verde transition hover:bg-verde hover:text-rosa"
+            className="boton boton-contorno [--relleno:var(--color-verde)] flex items-center justify-center gap-1 rounded-xl border-2 border-verde px-3 py-2.5 text-sm font-semibold text-verde hover:text-rosa"
           >
             Ver destino
             <ArrowRight size={15} />
           </Link>
           <Link
             href={`/cotizar?destino=${destino.slug}`}
-            className="flex items-center justify-center gap-1 rounded-xl bg-verde px-3 py-2.5 text-sm font-semibold text-rosa transition hover:bg-amarillo hover:text-negro"
+            className="boton flex items-center justify-center gap-1 rounded-xl bg-verde px-3 py-2.5 text-sm font-semibold text-rosa hover:bg-amarillo hover:text-negro"
           >
-            <Plane size={15} />
+            <Plane size={15} className="avion-despega" />
             Cotizar
           </Link>
         </div>

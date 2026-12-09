@@ -58,7 +58,7 @@ export default function Buscador({ q = "", tipo = "", region = "", compacto = fa
           <BotonEnviar
             icono={<Search size={20} />}
             textoCargando="Buscando…"
-            className="rounded-2xl bg-amarillo px-8 py-4 text-lg font-bold text-negro shadow-lg shadow-amarillo/30 enabled:hover:scale-[1.02] enabled:hover:brightness-105"
+            className="rounded-2xl bg-amarillo px-8 py-4 text-lg font-bold text-negro shadow-lg shadow-amarillo/30"
           >
             Buscar
           </BotonEnviar>
@@ -111,7 +111,7 @@ export default function Buscador({ q = "", tipo = "", region = "", compacto = fa
         <BotonEnviar
           icono={<Search size={20} />}
           textoCargando="Buscando…"
-          className={`rounded-2xl bg-amarillo px-8 py-4 text-lg font-bold text-negro shadow-lg shadow-amarillo/30 enabled:hover:scale-[1.02] enabled:hover:brightness-105 ${
+          className={`rounded-2xl bg-amarillo px-8 py-4 text-lg font-bold text-negro shadow-lg shadow-amarillo/30 ${
             compacto ? "sm:col-span-2" : ""
           }`}
         >

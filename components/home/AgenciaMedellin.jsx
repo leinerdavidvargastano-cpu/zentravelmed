@@ -78,7 +78,7 @@ export default function AgenciaMedellin() {
 
         {/* Tipos de viaje */}
         <h3 className="mt-14 text-2xl font-bold text-verde">¿Qué tipo de viaje buscas?</h3>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-revelar="cascada" className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {tiposDeViaje.map((t) => (
             <div key={t.titulo} className="flex flex-col rounded-3xl bg-white p-6 shadow-md">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-verde text-amarillo">
@@ -101,7 +101,7 @@ export default function AgenciaMedellin() {
             <li key={slug}>
               <Link
                 href={`/destinos/${slug}`}
-                className="block rounded-full border border-verde/20 bg-white px-4 py-2 font-medium text-verde transition hover:bg-verde hover:text-rosa"
+                className="boton boton-contorno [--relleno:var(--color-verde)] block rounded-full border border-verde/20 bg-white px-4 py-2 font-medium text-verde hover:text-rosa"
               >
                 Viajes a {nombre}
               </Link>

@@ -163,7 +163,7 @@ export default async function DestinoPage({ params }) {
               <li key={tipo}>
                 <Link
                   href={`/destinos?tipo=${tipo}`}
-                  className="block rounded-full bg-rosa/50 px-4 py-2 font-medium text-verde transition hover:bg-verde hover:text-rosa"
+                  className="boton block rounded-full bg-rosa/50 px-4 py-2 font-medium text-verde hover:bg-verde hover:text-rosa"
                 >
                   {nombreExperiencia[tipo]}
                 </Link>
@@ -209,16 +209,16 @@ export default async function DestinoPage({ params }) {
           </p>
           <Link
             href={`/cotizar?destino=${destino.slug}`}
-            className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-amarillo px-6 py-3 font-bold text-negro transition hover:scale-105"
+            className="boton mt-6 flex items-center justify-center gap-2 rounded-xl bg-amarillo px-6 py-3 font-bold text-negro"
           >
-            <Plane size={18} />
+            <Plane size={18} className="avion-despega" />
             Cotizar este destino
           </Link>
           <a
             href={enlaceWhatsApp(mensaje)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-rosa px-6 py-3 font-semibold text-rosa transition hover:bg-rosa hover:text-verde"
+            className="boton boton-contorno [--relleno:var(--color-rosa)] mt-3 flex items-center justify-center gap-2 rounded-xl border border-rosa px-6 py-3 font-semibold text-rosa hover:text-verde"
           >
             <MessageCircle size={18} />
             Preguntar por WhatsApp

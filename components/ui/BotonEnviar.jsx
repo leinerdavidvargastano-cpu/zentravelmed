@@ -16,7 +16,7 @@ export default function BotonEnviar({ children, icono, textoCargando = "Cargando
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className={`flex items-center justify-center gap-2 transition disabled:cursor-wait disabled:opacity-80 ${className}`}
+      className={`boton flex items-center justify-center gap-2 disabled:cursor-wait disabled:opacity-80 ${className}`}
     >
       {pending ? (
         <>

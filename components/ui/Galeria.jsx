@@ -16,7 +16,7 @@ export default function Galeria({
   oscuro = false, // true si va sobre fondo verde/oscuro
 }) {
   return (
-    <div className={`grid gap-6 ${columnas}`}>
+    <div data-revelar="cascada" className={`grid gap-6 ${columnas}`}>
       {fotos.map((f) => (
         <figure key={f.foto} className="group">
           <a

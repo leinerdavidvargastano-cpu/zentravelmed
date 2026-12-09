@@ -48,7 +48,7 @@ export default function Experiencias() {
       </p>
 
       {/* Tarjetas: 1 columna en celular, 2 en tablet, 4 en pantalla grande */}
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <div data-revelar="cascada" className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {tarjetas.map((t) => (
           <Link
             key={t.titulo}

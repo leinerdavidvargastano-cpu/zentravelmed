@@ -47,7 +47,7 @@ export default function CircuitosEuropa() {
         </Link>
 
         {/* Países del circuito */}
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div data-revelar="cascada" className="grid gap-6 sm:grid-cols-2">
           {paises.map((d) => (
             <DestinoCard key={d.slug} destino={d} />
           ))}
@@ -56,7 +56,7 @@ export default function CircuitosEuropa() {
 
       <Link
         href="/paquetes"
-        className="mt-10 inline-flex items-center gap-2 rounded-xl bg-amarillo px-6 py-3 font-semibold text-negro hover:brightness-110"
+        className="boton mt-10 inline-flex items-center gap-2 rounded-xl bg-amarillo px-6 py-3 font-semibold text-negro"
       >
         Ver circuitos y paquetes a Europa
         <ArrowRight size={18} />

@@ -133,7 +133,7 @@ export default function FormularioCotizacion({ destinoInicial = "", mensajeInici
               reset();
               setEnviado(null);
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-verde px-6 py-3 font-semibold text-verde transition hover:bg-verde hover:text-rosa"
+            className="boton boton-contorno [--relleno:var(--color-verde)] inline-flex items-center justify-center gap-2 rounded-xl border-2 border-verde px-6 py-3 font-semibold text-verde hover:text-rosa"
           >
             <RotateCcw size={18} />
             Hacer otra cotización
@@ -253,7 +253,7 @@ export default function FormularioCotizacion({ destinoInicial = "", mensajeInici
               href={enlaceWhatsApp(mensajeWhatsApp(getValues()))}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 font-bold text-white transition hover:brightness-110"
+              className="boton mt-2 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 font-bold text-white"
             >
               <MessageCircle size={16} />
               Enviar por WhatsApp
@@ -265,7 +265,7 @@ export default function FormularioCotizacion({ destinoInicial = "", mensajeInici
       <button
         type="submit"
         disabled={isSubmitting}
-        className="flex items-center justify-center gap-2 rounded-xl bg-amarillo px-6 py-4 text-lg font-bold text-negro transition enabled:hover:scale-[1.02] disabled:cursor-wait disabled:opacity-80 sm:col-span-2"
+        className="boton flex items-center justify-center gap-2 rounded-xl bg-amarillo px-6 py-4 text-lg font-bold text-negro disabled:cursor-wait disabled:opacity-80 sm:col-span-2"
       >
         {isSubmitting ? <LoaderCircle size={20} className="animate-spin" /> : <Send size={20} />}
         {isSubmitting ? "Enviando…" : "Enviar cotización"}
