@@ -11,6 +11,7 @@ import { MessageCircle, SearchX, X } from "lucide-react";
 import Buscador from "@/components/ui/Buscador";
 import DestinoCard from "@/components/destinos/DestinoCard";
 import BotonCargarMas from "@/components/destinos/BotonCargarMas";
+import MapaBusqueda from "@/components/destinos/MapaBusqueda";
 import { filtrarDestinos } from "@/lib/destinos";
 import NoEncuentras from "@/components/ui/NoEncuentras";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
@@ -95,17 +96,26 @@ export function Catalogo({ q = "", tipo = "", region = "", verColombia = POR_PAG
   return (
     <main className="flex-1">
       {/* Encabezado verde con el buscador */}
+      {/* En computador: texto y buscador a la izquierda, mapa a la derecha.
+          En celular: el mapa queda debajo del buscador. */}
       <section className="fondo-viaje w-full px-4 py-14 md:px-10">
-        <h1 className="text-5xl font-bold text-rosa md:text-6xl">
-          Destinos de viaje <span className="block text-3xl text-white md:text-4xl">en Colombia y el mundo</span>
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-white/80">
-          Playas del Caribe, pueblos cafeteros, ciudades con historia, Europa y cruceros. Busca tu
-          destino, filtra por experiencia o región y cotiza tu viaje con una asesora real.
-        </p>
-        <div className="mt-8">
-          {/* "key" hace que el buscador se reinicie con cada nueva búsqueda */}
-          <Buscador key={`${q}|${tipo}|${region}`} q={q} tipo={tipo} region={region} />
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+          <div>
+            <h1 className="text-5xl font-bold text-rosa md:text-6xl">
+              Destinos de viaje <span className="block text-3xl text-white md:text-4xl">en Colombia y el mundo</span>
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg text-white/80">
+              Playas del Caribe, pueblos cafeteros, ciudades con historia, Europa y cruceros. Busca tu
+              destino, filtra por experiencia o región y cotiza tu viaje con una asesora real.
+            </p>
+            <div className="mt-8">
+              {/* "key" hace que el buscador se reinicie con cada nueva búsqueda */}
+              <Buscador key={`${q}|${tipo}|${region}`} q={q} tipo={tipo} region={region} compacto />
+            </div>
+          </div>
+
+          {/* El mapa se acerca a los destinos encontrados */}
+          <MapaBusqueda resultado={resultado} filtrado={Boolean(hayFiltros)} />
         </div>
       </section>
 
