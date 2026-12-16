@@ -258,6 +258,35 @@ export function nombrePromocion(p) {
   return p.subtitulo ? `${p.titulo} (${p.subtitulo})` : p.titulo;
 }
 
+// ---------- SEO de los afiches ----------
+
+// Texto alternativo del afiche: lo leen Google Imágenes y los lectores de
+// pantalla. Dice qué es, dónde, cuánto dura, el precio y de qué agencia.
+// Ej: "Afiche promoción Cuba, Hotel Marina Varadero · todo incluido: 4 noches /
+// 5 días desde $3.299.000 COP por adulto en acomodación doble, salida desde
+// Bogotá, del 19 al 23 de mayo de 2027. Zen Travel Medellín"
+export function textoAlternativo(p) {
+  const partes = [];
+  // Brasil y Argentina traen varios planes; Panamá trae temporadas (esas no se listan)
+  if (p.opciones.length > 1 && p.opciones.every((o) => o.duracion)) {
+    partes.push(`${p.opciones.length} planes (${p.opciones.map((o) => o.nombre).join(", ")})`);
+  } else if (p.duracion) {
+    partes.push(p.duracion);
+  }
+  partes.push(`desde ${formatoPrecio(p.precio.valor, p.precio.moneda)} ${p.precio.nota}`);
+  const extra = [p.salida && `salida desde ${p.salida}`, p.fechas && p.fechas.charAt(0).toLowerCase() + p.fechas.slice(1)]
+    .filter(Boolean)
+    .join(", ");
+  const nombre = p.subtitulo ? `${p.titulo}, ${p.subtitulo}` : p.titulo;
+  return `Afiche promoción ${nombre}: ${partes.join(" ")}${extra ? `, ${extra}` : ""}. Zen Travel Medellín`;
+}
+
+// Descripción corta en texto plano (para los datos estructurados)
+export function descripcionPromocion(p) {
+  const lugares = p.actividades.length ? ` Incluye ${p.actividades.join(", ")}.` : "";
+  return `${p.subtitulo ?? p.titulo}. ${p.incluye.join(", ")}.${lugares}`;
+}
+
 // $3.299.000 COP · USD 2.025
 const pesos = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
 export function formatoPrecio(valor, moneda) {

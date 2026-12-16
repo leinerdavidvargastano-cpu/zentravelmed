@@ -4,7 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays } from "lucide-react";
-import { afichePequeno, formatoPrecio } from "@/data/promociones";
+import { afichePequeno, formatoPrecio, textoAlternativo } from "@/data/promociones";
 import SoloVigente from "@/components/paquetes/SoloVigente";
 
 export default function PromocionMini({ promocion: p }) {
@@ -17,7 +17,7 @@ export default function PromocionMini({ promocion: p }) {
         <Link href={ficha} className="esqueleto relative block h-80 overflow-hidden bg-negro" aria-label={`Ver la promoción ${p.titulo}`}>
           <Image
             src={afichePequeno(p)}
-            alt={`Afiche de la promoción ${p.titulo}${p.subtitulo ? ` (${p.subtitulo})` : ""}`}
+            alt={textoAlternativo(p)}
             fill
             sizes="256px"
             className="object-cover object-top transition duration-500 group-hover:scale-105"

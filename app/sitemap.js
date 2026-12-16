@@ -51,7 +51,11 @@ export default function sitemap() {
       lastModified: hoy,
       changeFrequency: "monthly",
       priority: 0.8,
-      images: [fotoDestino(d), ...(galeriasDestinos[d.slug]?.map((f) => f.foto) ?? [])].map(url),
+      images: [
+        fotoDestino(d),
+        ...promociones.filter((p) => p.destino === d.slug).map(aficheGrande),
+        ...(galeriasDestinos[d.slug]?.map((f) => f.foto) ?? []),
+      ].map(url),
     })),
   ];
 }

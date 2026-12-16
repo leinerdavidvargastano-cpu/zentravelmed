@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { obtenerDestino } from "@/lib/destinos";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
-import { aficheGrande, afichePequeno, formatoPrecio, nombrePromocion } from "@/data/promociones";
+import { aficheGrande, afichePequeno, formatoPrecio, nombrePromocion, textoAlternativo } from "@/data/promociones";
 import SoloVigente from "@/components/paquetes/SoloVigente";
 
 export default function PromocionCard({ promocion: p }) {
@@ -40,10 +40,11 @@ export default function PromocionCard({ promocion: p }) {
           rel="noopener noreferrer"
           className="esqueleto group relative block self-start overflow-hidden bg-negro md:sticky md:top-24"
           aria-label={`Ver el afiche completo de ${nombrePromocion(p)}`}
+          title={`Afiche ${nombrePromocion(p)} · Zen Travel Medellín`}
         >
           <Image
             src={afichePequeno(p)}
-            alt={`Afiche de la promoción ${nombrePromocion(p)}: desde ${formatoPrecio(p.precio.valor, moneda)} ${p.precio.nota}${p.duracion ? `, ${p.duracion}` : ""}`}
+            alt={textoAlternativo(p)}
             width={480}
             height={853}
             loading="lazy"

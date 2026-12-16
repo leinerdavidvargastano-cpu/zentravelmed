@@ -8,6 +8,7 @@ import { paquetes } from "@/data/paquetes";
 import { promociones, promocionVencida } from "@/data/promociones";
 import PaqueteCard from "@/components/paquetes/PaqueteCard";
 import PromocionCard from "@/components/paquetes/PromocionCard";
+import DatosPromociones from "@/components/paquetes/DatosPromociones";
 import NoEncuentras from "@/components/ui/NoEncuentras";
 import { metadatosPagina } from "@/lib/seo";
 import { fotoFantasiaEuropa } from "@/data/galerias";
@@ -45,6 +46,9 @@ function TituloGrupo({ id, icono: Icono, titulo, texto }) {
 export default function PaquetesPage() {
   return (
     <main className="flex-1">
+      {/* Datos para Google: cada promoción con su afiche, precio y destino */}
+      <DatosPromociones promociones={vigentes} pagina="/paquetes/" />
+
       <section className="fondo-viaje w-full px-4 py-14 md:px-10">
         <p className="inline-block rounded-full bg-amarillo px-3 py-1 text-sm font-semibold text-negro">
           Promociones con precio

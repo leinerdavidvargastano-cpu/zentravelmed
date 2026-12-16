@@ -19,6 +19,7 @@ import { galeriasDestinos } from "@/data/galerias";
 import { palabrasDestino } from "@/data/palabras-clave";
 import Galeria from "@/components/ui/Galeria";
 import PromocionCard from "@/components/paquetes/PromocionCard";
+import DatosPromociones from "@/components/paquetes/DatosPromociones";
 import { promociones, promocionVencida } from "@/data/promociones";
 import PreguntasFrecuentes from "@/components/ui/PreguntasFrecuentes";
 import { preguntasDestinos, requisitosRevisados } from "@/data/preguntas";
@@ -144,6 +145,7 @@ export default async function DestinoPage({ params }) {
             <h2 className="mt-1 text-3xl font-bold text-verde md:text-4xl">
               {promos.length === 1 ? "Promoción" : "Promociones"} a {destino.nombre}
             </h2>
+            <DatosPromociones promociones={promos} pagina={`/destinos/${destino.slug}/`} />
             <div className="mt-8 space-y-8">
               {promos.map((p) => (
                 <PromocionCard key={p.slug} promocion={p} />
