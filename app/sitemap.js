@@ -7,6 +7,7 @@ import { empresa, seo } from "@/config/site";
 import { destinos } from "@/data/destinos";
 import { fotoDestino } from "@/lib/destinos";
 import { videos } from "@/data/videos";
+import { aficheGrande, promociones } from "@/data/promociones";
 import { barcosCelebrity, fotoFantasiaEuropa, fotoMundoDeExperiencias, fotosRoyalCaribbean, galeriasDestinos } from "@/data/galerias";
 
 export const dynamic = "force-static"; // la página es estática (Hostinger)
@@ -19,7 +20,7 @@ export default function sitemap() {
   const paginas = [
     { ruta: "/", prioridad: 1, frecuencia: "weekly", fotos: [seo.imagen, ...fotosRoyalCaribbean.slice(0, 6).map((f) => f.foto), ...barcosCelebrity.map((f) => f.foto)] },
     { ruta: "/destinos/", prioridad: 0.9, frecuencia: "weekly" },
-    { ruta: "/paquetes/", prioridad: 0.9, frecuencia: "weekly", fotos: [fotoFantasiaEuropa.foto] },
+    { ruta: "/paquetes/", prioridad: 0.9, frecuencia: "weekly", fotos: [...promociones.map(aficheGrande), fotoFantasiaEuropa.foto] },
     { ruta: "/cotizar/", prioridad: 0.8, frecuencia: "monthly" },
     { ruta: "/nosotros/", prioridad: 0.7, frecuencia: "monthly", fotos: ["/multimedia/fotos/certificacion_zen_travel_med.webp", fotoMundoDeExperiencias.foto] },
     { ruta: "/contacto/", prioridad: 0.7, frecuencia: "monthly" },

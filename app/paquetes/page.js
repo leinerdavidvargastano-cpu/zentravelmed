@@ -1,11 +1,13 @@
-// Página /paquetes: los paquetes turísticos de la agencia.
-// Los datos están en data/paquetes.js.
+// Página /paquetes: las promociones con afiche (data/promociones.js) y los
+// paquetes y circuitos por Europa (data/paquetes.js).
 
 import Image from "next/image";
 import Link from "next/link";
-import { MessageCircle, ShieldCheck } from "lucide-react";
+import { Globe2, MessageCircle, ShieldCheck, TreePalm } from "lucide-react";
 import { paquetes } from "@/data/paquetes";
+import { promociones, promocionVencida } from "@/data/promociones";
 import PaqueteCard from "@/components/paquetes/PaqueteCard";
+import PromocionCard from "@/components/paquetes/PromocionCard";
 import NoEncuentras from "@/components/ui/NoEncuentras";
 import { metadatosPagina } from "@/lib/seo";
 import { fotoFantasiaEuropa } from "@/data/galerias";
@@ -14,31 +16,107 @@ import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { miniatura } from "@/lib/destinos";
 
 export const metadata = metadatosPagina({
-  titulo: "Paquetes turísticos a Europa desde Medellín",
+  titulo: "Paquetes turísticos y promociones desde Medellín",
   descripcion:
-    "Paquetes turísticos a Europa desde Medellín: Fantasía en Europa de 17 días por España, Francia, Italia y Suiza, y planes a España, Alemania y Francia con hotel, traslados y asesoría.",
+    "Promociones de viaje con precio: Brasil, Argentina, Cuba, Ciudad de México, Panamá, España y San Andrés. Además, Fantasía en Europa de 17 días y planes a España, Alemania y Francia con hotel, traslados y asesoría.",
   ruta: "/paquetes/",
   palabrasClave: palabrasClave.paquetes,
 });
+
+// Las vencidas se quitan al compilar (y en el navegador, con SoloVigente)
+const vigentes = promociones.filter((p) => !promocionVencida(p));
+const internacionales = vigentes.filter((p) => p.region === "internacional");
+const nacionales = vigentes.filter((p) => p.region === "colombia");
+
+// Encabezado de cada grupo de promociones
+function TituloGrupo({ id, icono: Icono, titulo, texto }) {
+  return (
+    <div id={id} className="scroll-mt-28">
+      <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-verde/70">
+        <Icono size={16} />
+        Promociones vigentes
+      </p>
+      <h2 className="mt-1 text-3xl font-bold text-verde md:text-4xl">{titulo}</h2>
+      <p className="mt-3 max-w-2xl text-lg text-gray-600">{texto}</p>
+    </div>
+  );
+}
 
 export default function PaquetesPage() {
   return (
     <main className="flex-1">
       <section className="fondo-viaje w-full px-4 py-14 md:px-10">
         <p className="inline-block rounded-full bg-amarillo px-3 py-1 text-sm font-semibold text-negro">
-          Circuitos por Europa
+          Promociones con precio
         </p>
         <h1 className="mt-4 text-5xl font-bold text-rosa md:text-6xl">
-          Paquetes turísticos <span className="block text-3xl text-white md:text-4xl">a Europa desde Medellín</span>
+          Paquetes turísticos <span className="block text-3xl text-white md:text-4xl">y promociones desde Medellín</span>
         </h1>
         <p className="mt-3 max-w-2xl text-lg text-white/80">
-          Circuitos que recorren varios países en un solo viaje, con salidas garantizadas, y
-          paquetes para conocer un país a fondo. Elige el tuyo y te armamos la cotización con tus fechas.
+          Brasil, Argentina, Cuba, México, Panamá, España y San Andrés con precio, fechas y todo lo
+          que incluye. También circuitos por Europa. Elige el tuyo y te armamos la cotización.
         </p>
+        <nav aria-label="Secciones" className="mt-6 flex flex-wrap gap-3">
+          {internacionales.length > 0 && (
+            <a href="#internacionales" className="boton rounded-full bg-rosa px-4 py-2 text-sm font-semibold text-verde">
+              Promociones internacionales
+            </a>
+          )}
+          {nacionales.length > 0 && (
+            <a href="#colombia" className="boton rounded-full bg-rosa px-4 py-2 text-sm font-semibold text-verde">
+              Promociones en Colombia
+            </a>
+          )}
+          <a href="#europa" className="boton rounded-full border border-rosa px-4 py-2 text-sm font-semibold text-rosa">
+            Circuitos por Europa
+          </a>
+        </nav>
       </section>
 
-      <section className="w-full bg-gray-50 px-4 py-14 md:px-10">
-        <div data-revelar="cascada" className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {/* ---------- Promociones internacionales (data/promociones.js) ---------- */}
+      {internacionales.length > 0 && (
+        <section className="w-full bg-gray-50 px-4 py-14 md:px-10">
+          <div>
+            <TituloGrupo
+              id="internacionales"
+              icono={Globe2}
+              titulo="Promociones internacionales"
+              texto="Toca el afiche para verlo completo. Abajo de cada uno está toda la información para que la leas con calma."
+            />
+            <div className="mt-8 space-y-8">
+              {internacionales.map((p) => (
+                <PromocionCard key={p.slug} promocion={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Promociones en Colombia ---------- */}
+      {nacionales.length > 0 && (
+        <section className="w-full bg-rosa/30 px-4 py-14 md:px-10">
+          <div>
+            <TituloGrupo
+              id="colombia"
+              icono={TreePalm}
+              titulo="Promociones en Colombia"
+              texto="Planes con tiquetes, hotel y alimentación incluidos. Los cupos son limitados."
+            />
+            <div className="mt-8 space-y-8">
+              {nacionales.map((p) => (
+                <PromocionCard key={p.slug} promocion={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section id="europa" className="w-full scroll-mt-28 bg-gray-50 px-4 py-14 md:px-10">
+        <h2 className="text-3xl font-bold text-verde md:text-4xl">Paquetes a Europa</h2>
+        <p className="mt-3 max-w-2xl text-lg text-gray-600">
+          Paquetes para conocer un país a fondo. Fechas, hoteles y precio se arman a tu medida.
+        </p>
+        <div data-revelar="cascada" className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {paquetes.map((p) => (
             <PaqueteCard key={p.slug} paquete={p} />
           ))}

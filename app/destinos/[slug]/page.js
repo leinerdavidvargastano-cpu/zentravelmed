@@ -18,6 +18,8 @@ import { destacados } from "@/data/destacados";
 import { galeriasDestinos } from "@/data/galerias";
 import { palabrasDestino } from "@/data/palabras-clave";
 import Galeria from "@/components/ui/Galeria";
+import PromocionCard from "@/components/paquetes/PromocionCard";
+import { promociones, promocionVencida } from "@/data/promociones";
 import PreguntasFrecuentes from "@/components/ui/PreguntasFrecuentes";
 import { preguntasDestinos, requisitosRevisados } from "@/data/preguntas";
 
@@ -73,6 +75,7 @@ export default async function DestinoPage({ params }) {
   const mensaje = `Hola, quiero cotizar un viaje a ${destino.nombre}.`;
   const galeria = galeriasDestinos[destino.slug];
   const preguntas = preguntasDestinos[destino.slug];
+  const promos = promociones.filter((p) => p.destino === destino.slug && !promocionVencida(p));
 
   return (
     <main className="flex-1">
@@ -132,6 +135,23 @@ export default async function DestinoPage({ params }) {
       <section className="w-full bg-rosa/30 px-4 py-14 md:px-10">
         <Destacados destino={destino} />
       </section>
+
+      {/* ---------- Promociones con precio para este destino (data/promociones.js) ---------- */}
+      {promos.length > 0 && (
+        <section className="w-full bg-gray-50 px-4 py-14 md:px-10">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-verde/70">Promociones vigentes</p>
+            <h2 className="mt-1 text-3xl font-bold text-verde md:text-4xl">
+              {promos.length === 1 ? "Promoción" : "Promociones"} a {destino.nombre}
+            </h2>
+            <div className="mt-8 space-y-8">
+              {promos.map((p) => (
+                <PromocionCard key={p.slug} promocion={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ---------- Galería de fotos (solo si el destino tiene, data/galerias.js) ---------- */}
       {galeria && (

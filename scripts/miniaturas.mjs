@@ -7,6 +7,7 @@
 //  - public/multimedia/destinos/pequenas/  (fotos de destinos, 640 px)
 //  - public/multimedia/galeria/pequenas/   (galerías y promociones, 800 px)
 //  - public/multimedia/fotos/pequenas/     (fotos de la portada, 800 px)
+//  - public/multimedia/promociones/pequenas/ (afiches de promociones, 480 px)
 //  - public/logo-pequeno.webp (160 px, menú y pie) y logo-mediano.webp (400 px)
 //
 // Uso:  npm run miniaturas
@@ -42,6 +43,7 @@ const comprimir = (imagen, archivo) => {
 await miniaturas("public/multimedia/destinos", [".jpg"], 640, comprimir);
 await miniaturas("public/multimedia/galeria", [".webp"], 800, comprimir);
 await miniaturas("public/multimedia/fotos", [".avif", ".webp"], 800, comprimir);
+await miniaturas("public/multimedia/promociones", [".webp"], 480, comprimir);
 
 // Logo: el original (1000 px) solo lo usa Google; la página usa estas
 await sharp("public/logo.webp").resize({ width: 160 }).webp({ quality: 85 }).toFile("public/logo-pequeno.webp");

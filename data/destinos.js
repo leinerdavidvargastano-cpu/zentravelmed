@@ -71,6 +71,7 @@ export const destinos = [
   { slug: "punta-cana", nombre: "Punta Cana", region: "internacional", zona: "Caribe", tipos: ["playa"], descripcion: "Resorts todo incluido y playas de arena blanca en República Dominicana.", coordenadas: [18.582, -68.405] },
   { slug: "aruba", nombre: "Aruba", region: "internacional", zona: "Caribe", tipos: ["playa"], descripcion: "Isla feliz de playas blancas y buen clima todo el año.", coordenadas: [12.52, -69.97] },
   { slug: "curazao", nombre: "Curazao", region: "internacional", zona: "Caribe", tipos: ["playa", "cultura"], descripcion: "Casas de colores en Willemstad y playas escondidas.", coordenadas: [12.17, -68.99] },
+  { slug: "cuba", nombre: "Cuba", region: "internacional", zona: "Caribe", tipos: ["playa", "cultura"], descripcion: "Playas de Varadero, La Habana colonial y música en cada esquina.", coordenadas: [23.15, -81.25] },
   { slug: "cruceros-caribe", nombre: "Cruceros por el Caribe", region: "internacional", zona: "Caribe", tipos: ["cruceros"], descripcion: "Varias islas en un solo viaje, con todo a bordo.", coordenadas: null },
   { slug: "panama", nombre: "Panamá", region: "internacional", zona: "Centroamérica", tipos: ["cultura", "playa"], descripcion: "El Canal, el Casco Antiguo e islas de San Blas.", coordenadas: [8.983, -79.517] },
   { slug: "ciudad-de-mexico", nombre: "Ciudad de México", region: "internacional", zona: "Norteamérica", tipos: ["cultura"], descripcion: "Historia azteca, museos, comida y vida de ciudad.", coordenadas: [19.432, -99.133] },

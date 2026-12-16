@@ -7,11 +7,13 @@
 
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { MessageCircle, SearchX, X } from "lucide-react";
+import { ArrowRight, MessageCircle, SearchX, Tag, X } from "lucide-react";
 import Buscador from "@/components/ui/Buscador";
 import DestinoCard from "@/components/destinos/DestinoCard";
 import BotonCargarMas from "@/components/destinos/BotonCargarMas";
 import MapaBusqueda from "@/components/destinos/MapaBusqueda";
+import PromocionMini from "@/components/paquetes/PromocionMini";
+import { promociones, promocionVencida } from "@/data/promociones";
 import { filtrarDestinos } from "@/lib/destinos";
 import NoEncuentras from "@/components/ui/NoEncuentras";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
@@ -51,6 +53,40 @@ function Grupo({ titulo, lista, mostrar, enlaceMas }) {
         {restantes > 0 && (
           <BotonCargarMas href={enlaceMas} restantes={restantes} />
         )}
+      </div>
+    </div>
+  );
+}
+
+// Franja con las promociones internacionales de los destinos encontrados
+// (sin filtros salen todas). Se desliza de lado; cada tarjeta lleva a su
+// ficha completa en /paquetes.
+function PromocionesInternacionales({ destinos }) {
+  const slugs = new Set(destinos.map((d) => d.slug));
+  const lista = promociones.filter(
+    (p) => p.region === "internacional" && slugs.has(p.destino) && !promocionVencida(p)
+  );
+  if (lista.length === 0) return null;
+
+  return (
+    <div className="mt-14 rounded-3xl bg-verde px-5 py-8 shadow-xl md:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-amarillo">
+            <Tag size={16} />
+            Promociones internacionales
+          </p>
+          <h2 className="mt-1 text-3xl font-bold text-rosa">Paquetes con precio y fechas</h2>
+        </div>
+        <Link href="/paquetes#internacionales" className="inline-flex items-center gap-1 font-semibold text-rosa hover:underline">
+          Ver todas las promociones
+          <ArrowRight size={16} />
+        </Link>
+      </div>
+      <div className="-mx-5 mt-6 flex snap-x gap-5 overflow-x-auto px-5 pb-4 md:-mx-8 md:px-8">
+        {lista.map((p) => (
+          <PromocionMini key={p.slug} promocion={p} />
+        ))}
       </div>
     </div>
   );
@@ -146,6 +182,7 @@ export function Catalogo({ q = "", tipo = "", region = "", verColombia = POR_PAG
               mostrar={verColombia}
               enlaceMas={enlaceMas("colombia")}
             />
+            <PromocionesInternacionales destinos={internacionales} />
             <Grupo
               titulo="Destinos internacionales"
               lista={internacionales}
