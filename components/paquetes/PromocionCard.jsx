@@ -155,7 +155,7 @@ export default function PromocionCard({ promocion: p }) {
                 </p>
               )}
 
-              <p className="mt-2 flex items-start gap-2 text-xs text-negro/50">
+              <p className="mt-2 flex items-start gap-2 text-xs text-negro/70">
                 <Info size={14} className="mt-0.5 shrink-0" />
                 <span>
                   {p.aerolinea && <>Vuelos operados por {p.aerolinea}. </>}
@@ -195,7 +195,7 @@ export default function PromocionCard({ promocion: p }) {
               href={enlaceWhatsApp(mensaje)}
               target="_blank"
               rel="noopener noreferrer"
-              className="boton flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-semibold text-white"
+              className="boton flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 font-semibold text-negro"
             >
               <MessageCircle size={16} />
               Preguntar por WhatsApp

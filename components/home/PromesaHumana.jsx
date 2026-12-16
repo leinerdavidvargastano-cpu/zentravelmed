@@ -25,7 +25,7 @@ export default function PromesaHumana() {
           href={enlaceWhatsApp(`Hola ${empresa.asesora.nombre.split(" ")[0]}, quiero planear mi viaje.`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="boton mt-7 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white"
+          className="boton mt-7 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-negro"
         >
           <MessageCircle size={20} />
           Hablar con un asesor

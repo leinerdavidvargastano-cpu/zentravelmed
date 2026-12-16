@@ -17,7 +17,7 @@ const populares = [
   { nombre: "Eje Cafetero", ruta: "/destinos/salento" },
   { nombre: "Cancún", ruta: "/destinos/cancun" },
   { nombre: "Punta Cana", ruta: "/destinos/punta-cana" },
-  { nombre: "Cruceros por el Caribe", ruta: "/destinos/cruceros-caribe" },
+  { nombre: "Cruceros por el Caribe", ruta: "/destinos/cruceros-caribe", texto: "Cruceros por el Caribe" },
   { nombre: "Europa: España", ruta: "/destinos/espana" },
 ];
 
@@ -72,7 +72,7 @@ export default function Footer() {
             {populares.map((d) => (
               <li key={d.ruta}>
                 <Link href={d.ruta} className="hover:text-amarillo">
-                  Viajes a {d.nombre}
+                  {d.texto ?? `Viajes a ${d.nombre}`}
                 </Link>
               </li>
             ))}

@@ -18,7 +18,7 @@ export default function Campo({ etiqueta, htmlFor, error, opcional, children, cl
     <div className={className}>
       <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-verde">
         {etiqueta}
-        {opcional && <span className="ml-1 font-normal text-gray-400">(opcional)</span>}
+        {opcional && <span className="ml-1 font-normal text-gray-600">(opcional)</span>}
       </label>
       {children}
       {error && (

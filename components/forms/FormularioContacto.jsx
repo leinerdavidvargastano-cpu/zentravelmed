@@ -159,7 +159,7 @@ export default function FormularioContacto() {
               href={enlaceWhatsApp(mensajeWhatsApp(getValues()))}
               target="_blank"
               rel="noopener noreferrer"
-              className="boton mt-2 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 font-bold text-white"
+              className="boton mt-2 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 font-bold text-negro"
             >
               <MessageCircle size={16} />
               Enviar por WhatsApp

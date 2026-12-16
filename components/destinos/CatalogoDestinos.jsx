@@ -5,9 +5,10 @@
 // Como la página es estática, la URL se lee EN EL NAVEGADOR con
 // useSearchParams() y el filtrado también se hace aquí.
 
+import { useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, SearchX, Tag, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, SearchX, Tag, X } from "lucide-react";
 import Buscador from "@/components/ui/Buscador";
 import DestinoCard from "@/components/destinos/DestinoCard";
 import BotonCargarMas from "@/components/destinos/BotonCargarMas";
@@ -37,7 +38,9 @@ function Grupo({ titulo, lista, mostrar, enlaceMas }) {
   return (
     <div className="mt-12 first:mt-0">
       <h2 className="text-3xl font-bold text-verde">
-        {titulo} <span className="text-lg font-medium text-gray-500">· {lista.length} destinos</span>
+        {titulo} <span className="text-lg font-medium text-gray-500">
+          · {lista.length} {lista.length === 1 ? "destino" : "destinos"}
+        </span>
       </h2>
       <div data-revelar="cascada" className="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {visibles.map((destino) => (
@@ -45,23 +48,27 @@ function Grupo({ titulo, lista, mostrar, enlaceMas }) {
         ))}
       </div>
 
-      {/* Contador y botón (el botón solo aparece si quedan destinos por ver) */}
-      <div className="mt-8 flex flex-col items-center gap-3">
-        <p className="text-sm text-gray-500">
-          Mostrando {visibles.length} de {lista.length}
-        </p>
-        {restantes > 0 && (
+      {/* Contador y botón: solo si quedan destinos por ver */}
+      {restantes > 0 && (
+        <div className="mt-8 flex flex-col items-center gap-3">
+          <p className="text-sm text-gray-500">
+            Mostrando {visibles.length} de {lista.length}
+          </p>
           <BotonCargarMas href={enlaceMas} restantes={restantes} />
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
 
 // Franja con las promociones internacionales de los destinos encontrados
 // (sin filtros salen todas). Se desliza de lado; cada tarjeta lleva a su
-// ficha completa en /paquetes.
+// ficha completa en /paquetes. Las flechas ‹ › mueven la franja (en el
+// celular se desliza con el dedo).
 function PromocionesInternacionales({ destinos }) {
+  const franja = useRef(null);
+  const mover = (sentido) =>
+    franja.current?.scrollBy({ left: sentido * franja.current.clientWidth * 0.8, behavior: "smooth" });
   const slugs = new Set(destinos.map((d) => d.slug));
   const lista = promociones.filter(
     (p) => p.region === "internacional" && slugs.has(p.destino) && !promocionVencida(p)
@@ -78,12 +85,34 @@ function PromocionesInternacionales({ destinos }) {
           </p>
           <h2 className="mt-1 text-3xl font-bold text-rosa">Paquetes con precio y fechas</h2>
         </div>
-        <Link href="/paquetes#internacionales" className="inline-flex items-center gap-1 font-semibold text-rosa hover:underline">
-          Ver todas las promociones
-          <ArrowRight size={16} />
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link href="/paquetes#internacionales" className="inline-flex items-center gap-1 font-semibold text-rosa hover:underline">
+            Ver todas las promociones
+            <ArrowRight size={16} />
+          </Link>
+          {lista.length > 1 && (
+            <div className="hidden gap-2 md:flex">
+              <button
+                type="button"
+                onClick={() => mover(-1)}
+                aria-label="Ver promociones anteriores"
+                className="boton flex h-10 w-10 items-center justify-center rounded-full bg-rosa text-verde"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                onClick={() => mover(1)}
+                aria-label="Ver más promociones"
+                className="boton flex h-10 w-10 items-center justify-center rounded-full bg-rosa text-verde"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+          )}
+        </div>
       </div>
-      <div className="-mx-5 mt-6 flex snap-x gap-5 overflow-x-auto px-5 pb-4 md:-mx-8 md:px-8">
+      <div ref={franja} className="-mx-5 mt-6 flex snap-x gap-5 overflow-x-auto px-5 pb-4 md:-mx-8 md:px-8">
         {lista.map((p) => (
           <PromocionMini key={p.slug} promocion={p} />
         ))}
@@ -211,7 +240,7 @@ export function Catalogo({ q = "", tipo = "", region = "", verColombia = POR_PAG
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="boton mt-7 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-7 py-4 text-lg font-bold text-white"
+              className="boton mt-7 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-7 py-4 text-lg font-bold text-negro"
             >
               <MessageCircle size={22} />
               Hablar con un asesor

@@ -132,10 +132,13 @@ export default async function DestinoPage({ params }) {
         )}
       </section>
 
-      {/* ---------- Lo imperdible: 3 cosas destacadas (data/destacados.js) ---------- */}
-      <section className="w-full bg-rosa/30 px-4 py-14 md:px-10">
-        <Destacados destino={destino} />
-      </section>
+      {/* ---------- Lo imperdible: 3 cosas destacadas (data/destacados.js) ----------
+          Solo si el destino tiene; si no, quedaba una franja rosa vacía */}
+      {destacados[destino.slug]?.length > 0 && (
+        <section className="w-full bg-rosa/30 px-4 py-14 md:px-10">
+          <Destacados destino={destino} />
+        </section>
+      )}
 
       {/* ---------- Promociones con precio para este destino (data/promociones.js) ---------- */}
       {promos.length > 0 && (

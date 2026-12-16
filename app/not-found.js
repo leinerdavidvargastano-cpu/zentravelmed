@@ -33,7 +33,7 @@ export default function NoEncontrada() {
             href={enlaceWhatsApp("Hola, no encontré una página en zentravelmed.com. ¿Me ayudan?")}
             target="_blank"
             rel="noopener noreferrer"
-            className="boton inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white"
+            className="boton inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-negro"
           >
             <MessageCircle size={18} /> Hablar con un asesor
           </a>
