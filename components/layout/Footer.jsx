@@ -111,7 +111,7 @@ export default function Footer() {
       </div>
 
       {/* Franja final */}
-      <div className="border-t border-white/10 px-4 py-4 text-center text-sm">
+      <div className="border-t border-white/10 px-4 pb-28 pt-4 text-center text-sm md:pb-4">
         <p>
           © {anio} {empresa.nombre} · Agencia de viajes en Medellín, Colombia. Todos los derechos reservados.
         </p>
@@ -120,7 +120,12 @@ export default function Footer() {
           <Link href="/tratamiento-de-datos" className="underline hover:text-amarillo">
             Política de tratamiento de datos
           </Link>
-          {empresa.legal.rnt && <> · RNT {empresa.legal.rnt}</>}
+          {empresa.legal.rnt && (
+            <>
+              <span className="hidden md:inline"> · </span>
+              <span className="mt-1 block md:mt-0 md:inline">Registro Nacional de Turismo · RNT {empresa.legal.rnt}</span>
+            </>
+          )}
         </p>
         {/* Crédito de quien desarrolló la página */}
         <p className="mt-2 text-xs text-white/50">

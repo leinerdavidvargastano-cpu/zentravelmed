@@ -30,7 +30,7 @@ export const empresa = {
     titular: "", // razón social o nombre de la persona dueña, ej. "Dayana Ahumada"
     documento: "", // NIT o cédula, ej. "NIT 901.234.567-8"
     direccion: "", // dirección física de la oficina en Medellín
-    rnt: "", // número del Registro Nacional de Turismo, ej. "123456"
+    rnt: "310569", // número del Registro Nacional de Turismo, ej. "123456"
   },
   redes: {
     instagram: "https://www.instagram.com/zentravelmedellin/",

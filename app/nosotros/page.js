@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Award,
+  BadgeCheck,
   ClipboardList,
   Compass,
   HeartHandshake,
@@ -98,6 +99,16 @@ export default function NosotrosPage() {
           Una agencia de viajes de Medellín que convierte tus ideas en experiencias. Nuestro lema lo
           dice todo: <strong className="text-amarillo">{empresa.lema}</strong>.
         </p>
+        {/* Sale solo si el RNT está en config/site.js */}
+        {empresa.legal.rnt && (
+          <p className="mt-6 flex max-w-2xl items-start gap-2 text-white/90">
+            <BadgeCheck size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-amarillo" />
+            <span>
+              Agencia inscrita en el Registro Nacional de Turismo,{" "}
+              <strong className="whitespace-nowrap">RNT {empresa.legal.rnt}</strong>
+            </span>
+          </p>
+        )}
       </section>
 
       {/* ---------- Quiénes somos ---------- */}
